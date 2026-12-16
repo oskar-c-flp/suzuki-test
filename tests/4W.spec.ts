@@ -98,7 +98,7 @@ test("Download a brochure by email - 3 brochures", async ({ page }) => {
   await allure.feature("Brochures download");
   await allure.severity(Severity.CRITICAL);
   await allure.description(
-    "User is able to succesfully request a brochure to email - Swift",
+    "User is able to succesfully request 3 brochures to email",
   );
   await allure.owner("QA Team");
   await allure.tag("smoke");
@@ -794,7 +794,344 @@ test("Finance - Swift", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
   });
 });
+test("Config - VITARA", async ({ page }) => {
+  await allure.epic("Finance");
+  await allure.feature("Calculating financing options");
+  await allure.severity(Severity.CRITICAL);
+  await allure.description("User is able to calculate financing - Swift");
+  await allure.owner("QA Team");
+  await allure.tag("smoke");
+  await page.goto(
+    "https://staging-cars.test-suzuki.co.uk/new-cars/vitara/configure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy",
+  );
+  await acceptCookiesIfPresent(page);
+  
+  const configurator = page.locator('iframe[title="Configurator Form"]').contentFrame();
 
+  await allure.step("Fill access code", async () => {
+    await configurator.getByRole("textbox").fill(process.env.CONFIGURATOR_CODE!);
+  });
+  await allure.step("Click Login", async () => {
+    await configurator.getByRole("button", { name: "Login" }).click();
+  });
+  await allure.step("Click Configure", async () => {
+    await configurator.getByRole("button", { name: "Configure" }).click();
+  });
+  await allure.step("Select colour", async () => {
+    await configurator.locator('#swatch_DBH').click();
+  });
+  await allure.step("Click Summary", async () => {
+    await configurator.getByRole("button", { name: "Summary" }).click();
+  });
+  await allure.step("Click Finance Calculator", async () => {
+    await configurator.getByRole("button", { name: "Finance Calculator" }).click();
+  });
+  await allure.step("Select customer type Personal", async () => {
+    await page.locator("label").filter({ hasText: "Personal" }).click();
+  });
+  await allure.step("Set monthly payments slider", async () => {
+    await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
+  });
+  await allure.step("Set annual mileage slider", async () => {
+    await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
+  });
+  await allure.step("Fill Deposit amount", async () => {
+    await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
+  });
+  await allure.step("Click Calculate financing", async () => {
+    await page.getByRole("button", { name: "Calculate financing" }).click();
+  });
+  await allure.step("Click Submit to dealer", async () => {
+    await page.getByRole("button", { name: "Submit to dealer" }).click();
+  });
+  await allure.step("Enter postcode or location", async () => {
+    await page.getByRole("searchbox", { name: "Postcode or location" }).fill("mk4 4ae");
+  });
+  await allure.step("Click search", async () => {
+    await page.getByRole("button", { name: "Search postcode or location" }).click();
+  });
+  await allure.step("Click Your details", async () => {
+    await page.getByRole("button", { name: "Your details" }).nth(1).click();
+  });
+
+  //Personal details
+  const personalDetailsForm = new PersonalDetailsForm(page);
+  await personalDetailsForm.fillPersonalDetails();
+
+  await allure.step("Fill Phone number", async () => {
+    await page.getByRole("textbox", { name: "Phone (required)" }).fill("022234324");
+  });
+  await allure.step("Accept Email opt in", async () => {
+    await page.getByRole("checkbox", { name: "Email" }).check();
+  });
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).click();
+  });
+  
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).first().click();
+  });
+  await allure.step("Verify Thank you message is displayed", async () => {
+    await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
+  });
+});
+test("Config - SWIFT", async ({ page }) => {
+  await allure.epic("Finance");
+  await allure.feature("Calculating financing options");
+  await allure.severity(Severity.CRITICAL);
+  await allure.description("User is able to calculate financing - Swift");
+  await allure.owner("QA Team");
+  await allure.tag("smoke");
+  await page.goto(
+    "https://staging-cars.test-suzuki.co.uk/new-cars/swift/configure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy",
+  );
+  await acceptCookiesIfPresent(page);
+  
+  const configurator = page.locator('iframe[title="Configurator Form"]').contentFrame();
+
+  await allure.step("Fill access code", async () => {
+    await configurator.getByRole("textbox").fill(process.env.CONFIGURATOR_CODE!);
+  });
+  await allure.step("Click Login", async () => {
+    await configurator.getByRole("button", { name: "Login" }).click();
+  });
+  await allure.step("Click Configure", async () => {
+    await configurator.getByRole("button", { name: "Configure" }).click();
+  });
+  await allure.step("Select colour", async () => {
+    await configurator.locator("#swatch_D7Z").click();
+  });
+  await allure.step("Click Summary", async () => {
+    await configurator.getByRole("button", { name: "Summary" }).click();
+  });
+  await allure.step("Click Finance Calculator", async () => {
+    await configurator.getByRole("button", { name: "Finance Calculator" }).click();
+  });
+  await allure.step("Select customer type Personal", async () => {
+    await page.locator("label").filter({ hasText: "Business" }).click();
+  });
+  await allure.step("Set monthly payments slider", async () => {
+    await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
+  });
+  await allure.step("Set annual mileage slider", async () => {
+    await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
+  });
+  await allure.step("Fill Deposit amount", async () => {
+    await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
+  });
+  await allure.step("Click Calculate financing", async () => {
+    await page.getByRole("button", { name: "Calculate financing" }).click();
+  });
+  await allure.step("Click Submit to dealer", async () => {
+    await page.getByRole("button", { name: "Submit to dealer" }).click();
+  });
+  await allure.step("Enter postcode or location", async () => {
+    await page.getByRole("searchbox", { name: "Postcode or location" }).fill("mk4 4ae");
+  });
+  await allure.step("Click search", async () => {
+    await page.getByRole("button", { name: "Search postcode or location" }).click();
+  });
+  await allure.step("Click Your details", async () => {
+    await page.getByRole("button", { name: "Your details" }).nth(1).click();
+  });
+
+  //Personal details
+  const personalDetailsForm = new BusinessDetailsForm(page);
+  await personalDetailsForm.fillBusinessDetails();
+
+  await allure.step("Fill Phone number", async () => {
+    await page.getByRole("textbox", { name: "Phone (required)" }).fill("022234324");
+  });
+  await allure.step("Accept Email opt in", async () => {
+    await page.getByRole("checkbox", { name: "Email" }).check();
+  });
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).click();
+  });
+  
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).first().click();
+  });
+  await allure.step("Verify Thank you message is displayed", async () => {
+    await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
+  });
+});
+test("Config - SCROSS", async ({ page }) => {
+  await allure.epic("Finance");
+  await allure.feature("Calculating financing options");
+  await allure.severity(Severity.CRITICAL);
+  await allure.description("User is able to calculate financing - Swift");
+  await allure.owner("QA Team");
+  await allure.tag("smoke");
+  await page.goto(
+    "https://staging-cars.test-suzuki.co.uk/new-cars/s-cross/configure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy",
+  );
+  await acceptCookiesIfPresent(page);
+  
+  const configurator = page.locator('iframe[title="Configurator Form"]').contentFrame();
+
+  await allure.step("Fill access code", async () => {
+    await configurator.getByRole("textbox").fill(process.env.CONFIGURATOR_CODE!);
+  });
+  await allure.step("Click Login", async () => {
+    await configurator.getByRole("button", { name: "Login" }).click();
+  });
+  const configureBtn = page
+  .locator('iframe[title="Configurator Form"]')
+  .contentFrame()
+  .getByRole("button", { name: "Configure" });
+  await allure.step("Click Configure", async () => {
+    await configureBtn.scrollIntoViewIfNeeded();
+    await expect(configureBtn).toBeVisible();
+    await expect(configureBtn).toBeEnabled();
+    await configureBtn.click();
+  });
+  await allure.step("Select colour", async () => {
+    await configurator.locator("#swatch_ZZZ").click();
+  });
+  await allure.step("Click Summary", async () => {
+    await configurator.getByRole("button", { name: "Summary" }).click();
+  });
+  await allure.step("Click Finance Calculator", async () => {
+    await configurator.getByRole("button", { name: "Finance Calculator" }).click();
+  });
+  await allure.step("Select customer type Personal", async () => {
+    await page.locator("label").filter({ hasText: "Business" }).click();
+  });
+  await allure.step("Set monthly payments slider", async () => {
+    await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
+  });
+  await allure.step("Set annual mileage slider", async () => {
+    await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
+  });
+  await allure.step("Fill Deposit amount", async () => {
+    await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
+  });
+  await allure.step("Click Calculate financing", async () => {
+    await page.getByRole("button", { name: "Calculate financing" }).click();
+  });
+  await allure.step("Click Submit to dealer", async () => {
+    await page.getByRole("button", { name: "Submit to dealer" }).click();
+  });
+  await allure.step("Enter postcode or location", async () => {
+    await page.getByRole("searchbox", { name: "Postcode or location" }).fill("mk4 4ae");
+  });
+  await allure.step("Click search", async () => {
+    await page.getByRole("button", { name: "Search postcode or location" }).click();
+  });
+  await allure.step("Click Your details", async () => {
+    await page.getByRole("button", { name: "Your details" }).nth(1).click();
+  });
+
+  //Personal details
+  const personalDetailsForm = new BusinessDetailsForm(page);
+  await personalDetailsForm.fillBusinessDetails();
+
+  await allure.step("Fill Phone number", async () => {
+    await page.getByRole("textbox", { name: "Phone (required)" }).fill("022234324");
+  });
+  await allure.step("Accept Email opt in", async () => {
+    await page.getByRole("checkbox", { name: "Email" }).check();
+  });
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).click();
+  });
+  
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).first().click();
+  });
+  await allure.step("Verify Thank you message is displayed", async () => {
+    await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
+  });
+});
+test("Config - eVitara", async ({ page }) => {
+  await allure.epic("Finance");
+  await allure.feature("Calculating financing options");
+  await allure.severity(Severity.CRITICAL);
+  await allure.description("User is able to calculate financing - Swift");
+  await allure.owner("QA Team");
+  await allure.tag("smoke");
+  await page.goto(
+    "https://staging-cars.test-suzuki.co.uk/new-cars/e-vitara/configure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy",
+  );
+  await acceptCookiesIfPresent(page);
+  
+  const configurator = page.locator('iframe[title="Configurator Form"]').contentFrame();
+
+  await allure.step("Fill access code", async () => {
+    await configurator.getByRole("textbox").fill(process.env.CONFIGURATOR_CODE!);
+  });
+  await allure.step("Click Login", async () => {
+    await configurator.getByRole("button", { name: "Login" }).click();
+  });
+  const configureBtn = page
+  .locator('iframe[title="Configurator Form"]')
+  .contentFrame()
+  .getByRole("button", { name: "Configure" });
+  await allure.step("Click Configure", async () => {
+    await configureBtn.scrollIntoViewIfNeeded();
+    await expect(configureBtn).toBeVisible();
+    await expect(configureBtn).toBeEnabled();
+    await configureBtn.click();
+  });
+  await allure.step("Select colour", async () => {
+    await configurator.locator("#swatch_ZZZ").click();
+  });
+  await allure.step("Click Summary", async () => {
+    await configurator.getByRole("button", { name: "Summary" }).click();
+  });
+  await allure.step("Click Finance Calculator", async () => {
+    await configurator.getByRole("button", { name: "Finance Calculator" }).click();
+  });
+  await allure.step("Select customer type Personal", async () => {
+    await page.locator("label").filter({ hasText: "Business" }).click();
+  });
+  await allure.step("Set monthly payments slider", async () => {
+    await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
+  });
+  await allure.step("Set annual mileage slider", async () => {
+    await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
+  });
+  await allure.step("Fill Deposit amount", async () => {
+    await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
+  });
+  await allure.step("Click Calculate financing", async () => {
+    await page.getByRole("button", { name: "Calculate financing" }).click();
+  });
+  await allure.step("Click Submit to dealer", async () => {
+    await page.getByRole("button", { name: "Submit to dealer" }).click();
+  });
+  await allure.step("Enter postcode or location", async () => {
+    await page.getByRole("searchbox", { name: "Postcode or location" }).fill("mk4 4ae");
+  });
+  await allure.step("Click search", async () => {
+    await page.getByRole("button", { name: "Search postcode or location" }).click();
+  });
+  await allure.step("Click Your details", async () => {
+    await page.getByRole("button", { name: "Your details" }).nth(1).click();
+  });
+
+  //Personal details
+  const personalDetailsForm = new BusinessDetailsForm(page);
+  await personalDetailsForm.fillBusinessDetails();
+
+  await allure.step("Fill Phone number", async () => {
+    await page.getByRole("textbox", { name: "Phone (required)" }).fill("022234324");
+  });
+  await allure.step("Accept Email opt in", async () => {
+    await page.getByRole("checkbox", { name: "Email" }).check();
+  });
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).click();
+  });
+  
+  await allure.step("Click Review details", async () => {
+    await page.getByRole("button", { name: "Review details" }).first().click();
+  });
+  await allure.step("Verify Thank you message is displayed", async () => {
+    await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
+  });
+});
 test("Business Enquiry - 24 cars", async ({ page }) => {
   await allure.epic("Business Enquiry");
   await allure.feature("Sending business enquiry for 24 cars");
@@ -859,15 +1196,15 @@ test("Business Enquiry - 25+ cars", async ({ page }) => {
 await allure.step("Click Choose a Dealer", async () => {
   await page.getByRole("button", { name: "Choose a Dealer" }).click();
 });
-await allure.step("Enter postcode or location", async () => {
-  await page.getByRole("searchbox", { name: "Postcode or location" }).fill("MK4 4AE");
-});
-await allure.step("Click search", async () => {
-  await page.getByRole("button", { name: "Search postcode or location" }).click();
-});
-await allure.step("Click Your details", async () => {
-  await page.getByRole("button", { name: "Your details" }).nth(1).click();
-});
+// await allure.step("Enter postcode or location", async () => {
+//   await page.getByRole("searchbox", { name: "Postcode or location" }).fill("MK4 4AE");
+// });
+// await allure.step("Click search", async () => {
+//   await page.getByRole("button", { name: "Search postcode or location" }).click();
+// });
+// await allure.step("Click Your details", async () => {
+//   await page.getByRole("button", { name: "Your details" }).nth(1).click();
+// });
 
 //Business details
 const businessDetailsForm = new BusinessDetailsForm(page);
