@@ -2,33 +2,44 @@ import { Page } from "@playwright/test";
 import * as allure from "allure-js-commons";
 
 export async function acceptCookiesIfPresent(page: Page): Promise<void> {
-  console.log("=== BROWSER ENVIRONMENT ===");
-
-  console.log("User-Agent:", await page.evaluate(() => navigator.userAgent));
-
-  console.log("Language:", await page.evaluate(() => navigator.language));
-
-  console.log("Languages:", await page.evaluate(() => navigator.languages));
-
-  console.log("Timezone:", await page.evaluate(() =>
-      Intl.DateTimeFormat().resolvedOptions().timeZone
-  ));
-
-  console.log("Cookies:", await page.context().cookies());
-
-  console.log("LocalStorage:", await page.evaluate(() =>
-      JSON.stringify(localStorage)
-  ));
-
-  console.log("SessionStorage:", await page.evaluate(() =>
-      JSON.stringify(sessionStorage)
-  ));
   const acceptBtn = page.getByRole("button", { name: "Accept All Cookies" });
+
+  // Check runner location
+  const isUS = await page.evaluate(async () => {
+    try {
+      const response = await fetch("https://ipapi.co/json/");
+      const data = await response.json();
+      console.log("Runner country:", data.country_code);
+      return data.country_code === "US";
+    } catch (error) {
+      console.error("Could not detect runner location:", error);
+      return false;
+    }
+  });
+
+  if (isUS) {
+    const okBtn = page.getByRole("button", { name: "OK" });
+
+    try {
+      await okBtn.waitFor({ state: "visible", timeout: 5000 });
+    } catch {
+      return;
+    }
+
+    await allure.step("Accept US cookie notice", async () => {
+      await okBtn.click();
+      await okBtn.waitFor({ state: "hidden" });
+    });
+
+    return;
+  }
+
   try {
     await acceptBtn.waitFor({ state: "visible", timeout: 5000 });
   } catch {
     return;
   }
+
   await allure.step("Accept cookie banner", async () => {
     await acceptBtn.click();
     await acceptBtn.waitFor({ state: "hidden" });
