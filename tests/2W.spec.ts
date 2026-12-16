@@ -49,7 +49,7 @@ test("Download a brochure by email - Katana", async ({ page }) => {
     ).toBeVisible();
   });
 });
-
+//
 test("Download a brochure by email - Hayabusa", async ({ page }) => {
   await allure.epic("Brochures");
   await allure.feature("Brochures download");
