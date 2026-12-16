@@ -1,7 +1,2 @@
 "BROKEN","EPIC","FAILED","FEATURE","PASSED","SKIPPED","STORY","UNKNOWN"
-"0","Service booking","1","Booking a service and MOT","0","0","","0"
-"0","Dealer","1","Request a callback","0","0","","0"
-"0","Finance","2","Calculating financing options","0","0","","0"
-"1","Business Enquiry","0","Sending business enquiry for 25+ cars","0","0","","0"
-"0","Test Drive","1","Requesting test drive","0","0","","0"
-"1","Business Enquiry","0","Sending business enquiry for 24 cars","0","0","","0"
+"1","Brochures","0","Brochures download","1","0","","0"
