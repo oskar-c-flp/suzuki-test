@@ -2,9 +2,16 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: allure-report
+  cancel-in-progress: false
 
 jobs:
   test:
@@ -20,7 +27,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
 
       - name: Install dependencies
         run: npm ci
@@ -33,25 +40,41 @@ jobs:
         continue-on-error: true
 
       - name: Generate Allure report
-        if: always()
-        run: npx allure generate allure-results --clean -o allure-report
+        if: ${{ !cancelled() }}
+        run: npx --yes allure-commandline generate allure-results --clean --single-file -o allure-report
 
-      - name: Install Vercel CLI
-        if: always()
-        run: npm install -g vercel
-
-      - name: Deploy Allure report to Vercel
-        if: always()
-        id: vercel_deploy
+      - name: Add report to history
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          URL=$(vercel deploy allure-report --token=${{ secrets.VERCEL_TOKEN }} --yes --prod=false)
-          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --depth=1 -b allure-history "$URL" site || git init -b allure-history site
+          cp allure-report/index.html "site/$(TZ=Europe/Warsaw date +%F_%H-%M)_run${GITHUB_RUN_NUMBER}.html"
+          cd site
+          ls 20*.html | sort -r | tail -n +31 | xargs -r rm
+          {
+            echo '<meta charset="utf-8"><title>Raporty Allure</title><h1>Raporty</h1><ul>'
+            for f in $(ls 20*.html | sort -r); do
+              echo "<li><a href=\"$f\">${f%.html}</a></li>"
+            done
+            echo '</ul>'
+          } > index.html
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "raport ${GITHUB_RUN_NUMBER}"
+          git push "$URL" allure-history
+          mkdir ../public && cp *.html ../public/
+
+      - name: Deploy to Cloudflare Pages
+        if: ${{ !cancelled() }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=suzuki-allure --branch=main
 
       - name: Publish report link to summary
-        if: always()
-        run: |
-          echo "## 📊 Allure Test Report" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "**Report link:** [${{ steps.vercel_deploy.outputs.url }}](${{ steps.vercel_deploy.outputs.url }})" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Run: ${{ github.run_number }} | Branch: ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+        if: ${{ !cancelled() }}
+        run: echo "## 📊 [Raporty Allure](https://suzuki-allure.pages.dev)" >> $GITHUB_STEP_SUMMARY
