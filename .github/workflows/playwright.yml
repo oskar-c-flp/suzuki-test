@@ -55,7 +55,7 @@ jobs:
           cd site
           ls 20*.html | sort -r | tail -n +31 | xargs -r rm
           {
-            echo '<meta charset="utf-8"><title>Raporty Allure</title><h1>Raporty</h1><ul>'
+            echo '<meta charset="utf-8"><title>Allure Reports</title><h1>Allure Reports</h1><ul>'
             for f in $(ls 20*.html | sort -r); do
               echo "<li><a href=\"$f\">${f%.html}</a></li>"
             done
@@ -78,4 +78,4 @@ jobs:
 
       - name: Publish report link to summary
         if: ${{ always() }}
-        run: echo "## 📊 [Raporty Allure](https://suzuki-allure.pages.dev)" >> $GITHUB_STEP_SUMMARY
+        run: echo "## 📊 [Allure Reports](https://suzuki-allure.pages.dev)" >> $GITHUB_STEP_SUMMARY
