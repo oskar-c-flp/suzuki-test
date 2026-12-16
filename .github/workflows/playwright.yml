@@ -14,6 +14,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check runner IP
+        run: curl -s https://ipinfo.io/json
+
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:

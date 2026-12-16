@@ -2,6 +2,27 @@ import { Page } from "@playwright/test";
 import * as allure from "allure-js-commons";
 
 export async function acceptCookiesIfPresent(page: Page): Promise<void> {
+  console.log("=== BROWSER ENVIRONMENT ===");
+
+  console.log("User-Agent:", await page.evaluate(() => navigator.userAgent));
+
+  console.log("Language:", await page.evaluate(() => navigator.language));
+
+  console.log("Languages:", await page.evaluate(() => navigator.languages));
+
+  console.log("Timezone:", await page.evaluate(() =>
+      Intl.DateTimeFormat().resolvedOptions().timeZone
+  ));
+
+  console.log("Cookies:", await page.context().cookies());
+
+  console.log("LocalStorage:", await page.evaluate(() =>
+      JSON.stringify(localStorage)
+  ));
+
+  console.log("SessionStorage:", await page.evaluate(() =>
+      JSON.stringify(sessionStorage)
+  ));
   const acceptBtn = page.getByRole("button", { name: "Accept All Cookies" });
   try {
     await acceptBtn.waitFor({ state: "visible", timeout: 5000 });

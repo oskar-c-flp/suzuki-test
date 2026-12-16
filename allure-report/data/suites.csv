@@ -1,3 +1,4 @@
 "DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
 "User is able to succesfully request a brochure to email - Katana","10333","Download a brochure by email - Katana","chromium","2026-12-16","passed","2026-12-16","","2W.spec.ts","",""
 "User is able to succesfully request a brochure","31499","Download a brochure","chromium","2026-12-16","broken","2026-12-16","","Marine ROI.spec.ts","",""
+"User is able to reserve a bike","12044","Reserve now - SV-7GX","chromium","2026-12-16","passed","2026-12-16","","2W.spec.ts","",""
