@@ -18,7 +18,7 @@ export async function acceptCookiesIfPresent(page: Page): Promise<void> {
   });
 
   if (isUS) {
-    const okBtn = page.getByRole("button", { name: "OK" });
+    const okBtn = page.locator("#onetrust-accept-btn-handler");
 
     try {
       await okBtn.waitFor({ state: "visible", timeout: 5000 });
@@ -61,8 +61,8 @@ export class ContactForm {
       await this.page.locator("#phoneNumber").fill("022212134");
     });
     await allure.step("Fill E-mail field", async () => {
-      await this.page.locator('#emailAddress').click();
-      await this.page.locator('#emailAddress').fill('test@gmail.com');
+      await this.page.locator("#emailAddress").click();
+      await this.page.locator("#emailAddress").fill("test@gmail.com");
     });
   }
 }
@@ -75,11 +75,17 @@ export class PersonalDetailsForm {
       await this.page.getByRole("option", { name: "Mr", exact: true }).click();
     });
     await allure.step("Fill First name and last name", async () => {
-      await this.page.getByRole("textbox", { name: "First Name (required)" }).fill("Test");
-      await this.page.getByRole("textbox", { name: "Last Name (required)" }).fill("Data");
+      await this.page
+        .getByRole("textbox", { name: "First Name (required)" })
+        .fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Last Name (required)" })
+        .fill("Data");
     });
     await allure.step("Fill Email", async () => {
-      await this.page.getByRole("textbox", { name: "Email (required)" }).fill("hello@suzuki.co.uk");
+      await this.page
+        .getByRole("textbox", { name: "Email (required)" })
+        .fill("hello@suzuki.co.uk");
     });
   }
 }
@@ -92,20 +98,32 @@ export class MotabilityDetailsForm {
       await this.page.getByRole("option", { name: "Mr", exact: true }).click();
     });
     await allure.step("Fill First name and Last name fields", async () => {
-      await this.page.getByRole("textbox", { name: "First name (required)" }).fill("Test");
-      await this.page.getByRole("textbox", { name: "Last name (required)" }).fill("Data");
+      await this.page
+        .getByRole("textbox", { name: "First name (required)" })
+        .fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Last name (required)" })
+        .fill("Data");
     });
     await allure.step("Fill Postcode", async () => {
-      await this.page.getByRole("textbox", { name: "Postcode (required)" }).fill("SW1W 0NY");
+      await this.page
+        .getByRole("textbox", { name: "Postcode (required)" })
+        .fill("SW1W 0NY");
     });
     await allure.step("Fill Building number / name", async () => {
-      await this.page.getByRole("textbox", { name: "Building number / name (" }).fill("7E");
+      await this.page
+        .getByRole("textbox", { name: "Building number / name (" })
+        .fill("7E");
     });
     await allure.step("Fill Email", async () => {
-      await this.page.getByRole("textbox", { name: "Email (required)" }).fill("test@gmail.com");
+      await this.page
+        .getByRole("textbox", { name: "Email (required)" })
+        .fill("test@gmail.com");
     });
     await allure.step("Fill Phone number", async () => {
-      await this.page.getByRole("textbox", { name: "Phone Number (required)" }).fill("022845456");
+      await this.page
+        .getByRole("textbox", { name: "Phone Number (required)" })
+        .fill("022845456");
     });
   }
 }
@@ -118,38 +136,60 @@ export class BusinessDetailsForm {
       await this.page.getByRole("option", { name: "Mr", exact: true }).click();
     });
     await allure.step("Fill First name and Last name fields", async () => {
-      await this.page.getByRole("textbox", { name: "First Name (required)" }).fill("Test");
-      await this.page.getByRole("textbox", { name: "Last Name (required)" }).fill("Data");
+      await this.page
+        .getByRole("textbox", { name: "First Name (required)" })
+        .fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Last Name (required)" })
+        .fill("Data");
     });
     await allure.step("Fill Job title", async () => {
-      await this.page.getByRole("textbox", { name: "Job Title (required)" }).fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Job Title (required)" })
+        .fill("Test");
     });
     await allure.step("Fill Business email", async () => {
-      await this.page.getByRole("textbox", { name: "Business email (required)" }).fill("hello@suzuki.co.uk");
+      await this.page
+        .getByRole("textbox", { name: "Business email (required)" })
+        .fill("hello@suzuki.co.uk");
     });
     await allure.step("Fill Business phone", async () => {
-      await this.page.getByRole("textbox", { name: "Business Phone (required)" }).fill("022634646");
+      await this.page
+        .getByRole("textbox", { name: "Business Phone (required)" })
+        .fill("022634646");
     });
     await allure.step("Fill Business name", async () => {
-      await this.page.getByRole("textbox", { name: "Business name (required)" }).fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Business name (required)" })
+        .fill("Test");
     });
     await allure.step("Fill Business postcode", async () => {
-      await this.page.getByRole("textbox", { name: "Business Postcode (required)" }).fill("MK4 4AE");
+      await this.page
+        .getByRole("textbox", { name: "Business Postcode (required)" })
+        .fill("MK4 4AE");
     });
     // await allure.step("Fill Business postcode", async () => {
     //   await this.page.getByRole('textbox', { name: 'Business postcode *' }).fill("MK4 4AE");
     // });
     await allure.step("Fill Building number / name", async () => {
-      await this.page.getByRole("textbox", { name: "Building number / name (" }).fill("7e");
+      await this.page
+        .getByRole("textbox", { name: "Building number / name (" })
+        .fill("7e");
     });
     await allure.step("Fill Street name", async () => {
-      await this.page.getByRole("textbox", { name: "Street name (required)" }).fill("Street");
+      await this.page
+        .getByRole("textbox", { name: "Street name (required)" })
+        .fill("Street");
     });
     await allure.step("Fill Town", async () => {
-      await this.page.getByRole("textbox", { name: "Town (required)" }).fill("Town");
+      await this.page
+        .getByRole("textbox", { name: "Town (required)" })
+        .fill("Town");
     });
     await allure.step("Fill County", async () => {
-      await this.page.getByRole("textbox", { name: "County (required)" }).fill("County");
+      await this.page
+        .getByRole("textbox", { name: "County (required)" })
+        .fill("County");
     });
   }
 }
@@ -162,20 +202,32 @@ export class MotabilityDetailsFormROI {
       await this.page.getByRole("option", { name: "Mr", exact: true }).click();
     });
     await allure.step("Fill First name and Last name fields", async () => {
-      await this.page.getByRole("textbox", { name: "First name (required)" }).fill("Test");
-      await this.page.getByRole("textbox", { name: "Last name (required)" }).fill("Data");
+      await this.page
+        .getByRole("textbox", { name: "First name (required)" })
+        .fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Last name (required)" })
+        .fill("Data");
     });
     await allure.step("Fill Postcode", async () => {
-      await this.page.getByRole("textbox", { name: "Eircode (required)" }).fill("D02 X285");
+      await this.page
+        .getByRole("textbox", { name: "Eircode (required)" })
+        .fill("D02 X285");
     });
     await allure.step("Fill Building number / name", async () => {
-      await this.page.getByRole("textbox", { name: "Building number / name (" }).fill("7E");
+      await this.page
+        .getByRole("textbox", { name: "Building number / name (" })
+        .fill("7E");
     });
     await allure.step("Fill Email", async () => {
-      await this.page.getByRole("textbox", { name: "Email (required)" }).fill("test@gmail.com");
+      await this.page
+        .getByRole("textbox", { name: "Email (required)" })
+        .fill("test@gmail.com");
     });
     await allure.step("Fill Phone number", async () => {
-      await this.page.getByRole("textbox", { name: "Phone Number (required)" }).fill("022845456");
+      await this.page
+        .getByRole("textbox", { name: "Phone Number (required)" })
+        .fill("022845456");
     });
   }
 }
@@ -188,38 +240,60 @@ export class BusinessDetailsFormROI {
       await this.page.getByRole("option", { name: "Mr", exact: true }).click();
     });
     await allure.step("Fill First name and Last name fields", async () => {
-      await this.page.getByRole("textbox", { name: "First Name (required)" }).fill("Test");
-      await this.page.getByRole("textbox", { name: "Last Name (required)" }).fill("Data");
+      await this.page
+        .getByRole("textbox", { name: "First Name (required)" })
+        .fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Last Name (required)" })
+        .fill("Data");
     });
     await allure.step("Fill Job title", async () => {
-      await this.page.getByRole("textbox", { name: "Job Title (required)" }).fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Job Title (required)" })
+        .fill("Test");
     });
     await allure.step("Fill Business email", async () => {
-      await this.page.getByRole("textbox", { name: "Business email (required)" }).fill("hello@suzuki.co.uk");
+      await this.page
+        .getByRole("textbox", { name: "Business email (required)" })
+        .fill("hello@suzuki.co.uk");
     });
     await allure.step("Fill Business phone", async () => {
-      await this.page.getByRole("textbox", { name: "Business Phone (required)" }).fill("022634646");
+      await this.page
+        .getByRole("textbox", { name: "Business Phone (required)" })
+        .fill("022634646");
     });
     await allure.step("Fill Business name", async () => {
-      await this.page.getByRole("textbox", { name: "Business name (required)" }).fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Business name (required)" })
+        .fill("Test");
     });
     // await allure.step("Fill Business postcode", async () => {
     //   await this.page.getByRole("textbox", { name: "Business Postcode (required)" }).fill("MK4 4AE");
     // });
     await allure.step("Fill Business postcode", async () => {
-      await this.page.getByRole('textbox', { name: 'Business Eircode (required)' }).fill("MK4 4AE");
+      await this.page
+        .getByRole("textbox", { name: "Business Eircode (required)" })
+        .fill("MK4 4AE");
     });
     await allure.step("Fill Building number / name", async () => {
-      await this.page.getByRole("textbox", { name: "Building number / name (" }).fill("7e");
+      await this.page
+        .getByRole("textbox", { name: "Building number / name (" })
+        .fill("7e");
     });
     await allure.step("Fill Street name", async () => {
-      await this.page.getByRole("textbox", { name: "Street name (required)" }).fill("Street");
+      await this.page
+        .getByRole("textbox", { name: "Street name (required)" })
+        .fill("Street");
     });
     await allure.step("Fill Town", async () => {
-      await this.page.getByRole("textbox", { name: "Town (required)" }).fill("Town");
+      await this.page
+        .getByRole("textbox", { name: "Town (required)" })
+        .fill("Town");
     });
     await allure.step("Fill County", async () => {
-      await this.page.getByRole("textbox", { name: "County (required)" }).fill("County");
+      await this.page
+        .getByRole("textbox", { name: "County (required)" })
+        .fill("County");
     });
   }
 }
@@ -236,8 +310,8 @@ export class ContactFormMarine {
       await this.page.locator("#surname").fill("Data");
     });
     await allure.step("Fill E-mail field", async () => {
-      await this.page.locator('#emailAddress').click();
-      await this.page.locator('#emailAddress').fill('test@gmail.com');
+      await this.page.locator("#emailAddress").click();
+      await this.page.locator("#emailAddress").fill("test@gmail.com");
     });
   }
 }
@@ -274,7 +348,9 @@ export class ContactFormATV {
       await this.page.getByRole("textbox").nth(2).fill("022634646");
     });
     await allure.step("Fill Email field", async () => {
-      await this.page.getByRole('textbox', { name: 'Email' }).fill("hello@suzuki.co.uk");
+      await this.page
+        .getByRole("textbox", { name: "Email" })
+        .fill("hello@suzuki.co.uk");
     });
   }
 }
