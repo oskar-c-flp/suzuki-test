@@ -2,49 +2,18 @@ import { Page } from "@playwright/test";
 import * as allure from "allure-js-commons";
 
 export async function acceptCookiesIfPresent(page: Page): Promise<void> {
-  const acceptBtn = page.getByRole("button", { name: "Accept All Cookies" });
+  await page.waitForFunction(
+    () => typeof (window as any).OneTrust?.AllowAll === "function",
+    { timeout: 10000 },
+  );
 
-  // Check runner location
-  const isUS = await page.evaluate(async () => {
-    try {
-      const response = await fetch("https://ipapi.co/json/");
-      const data = await response.json();
-      console.log("Runner country:", data.country_code);
-      return data.country_code === "US";
-    } catch (error) {
-      console.error("Could not detect runner location:", error);
-      return false;
-    }
-  });
-
-  if (isUS) {
-    const okBtn = page.locator("#onetrust-accept-btn-handler");
-
-    try {
-      await okBtn.waitFor({ state: "visible", timeout: 5000 });
-    } catch {
-      return;
-    }
-
-    await allure.step("Accept US cookie notice", async () => {
-      await okBtn.click();
-      await okBtn.waitFor({ state: "hidden" });
+  await allure.step("Accept all cookies", async () => {
+    await page.evaluate(() => {
+      (window as any).OneTrust.AllowAll();
     });
-
-    return;
-  }
-
-  try {
-    await acceptBtn.waitFor({ state: "visible", timeout: 5000 });
-  } catch {
-    return;
-  }
-
-  await allure.step("Accept cookie banner", async () => {
-    await acceptBtn.click();
-    await acceptBtn.waitFor({ state: "hidden" });
   });
 }
+
 export class ContactForm {
   constructor(private page: Page) {}
 

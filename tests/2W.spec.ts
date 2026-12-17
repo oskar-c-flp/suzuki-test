@@ -3,7 +3,6 @@ import * as allure from "allure-js-commons";
 import { Severity } from "allure-js-commons";
 import { ContactForm, acceptCookiesIfPresent } from "../helpers/form-helper";
 
-
 test("Download a brochure by email - Katana", async ({ page }) => {
   await allure.epic("Brochures");
   await allure.feature("Brochures download");
@@ -153,7 +152,11 @@ test("Book a test ride - GSX-8TT", async ({ page }) => {
 
   await acceptCookiesIfPresent(page);
   await allure.step("Choose model - GSX-8TT", async () => {
-    await page.locator('div:nth-child(10) > .styles_bike_card_info__DrytD > .styles_bike_card_link__5Qd8B > .styles_white_btn___Mgd5').click();
+    await page
+      .locator(
+        "div:nth-child(10) > .styles_bike_card_info__DrytD > .styles_bike_card_link__5Qd8B > .styles_white_btn___Mgd5",
+      )
+      .click();
   });
   await allure.step("Provide postcode", async () => {
     await page
@@ -197,7 +200,10 @@ test("Book a test ride - GSX-S1000GT+", async ({ page }) => {
 
   await acceptCookiesIfPresent(page);
   await allure.step("Choose model - GSX-8TT", async () => {
-    await page.getByRole('button', { name: 'TEST RIDE ME arrow' }).nth(3).click();
+    await page
+      .getByRole("button", { name: "TEST RIDE ME arrow" })
+      .nth(3)
+      .click();
   });
   await allure.step("Provide postcode", async () => {
     await page
@@ -238,7 +244,10 @@ test("Book a test ride - SV-7GX", async ({ page }) => {
 
   await acceptCookiesIfPresent(page);
   await allure.step("Choose model - SV-7GX", async () => {
-    await page.getByRole('button', { name: 'TEST RIDE ME arrow' }).nth(5).click();
+    await page
+      .getByRole("button", { name: "TEST RIDE ME arrow" })
+      .nth(5)
+      .click();
   });
   await allure.step("Provide postcode", async () => {
     await page
@@ -279,7 +288,11 @@ test("Book a test ride - DR-Z4S", async ({ page }) => {
 
   await acceptCookiesIfPresent(page);
   await allure.step("Choose model - DR-Z4S", async () => {
-    await page.locator('div:nth-child(19) > .styles_bike_card_info__DrytD > .styles_bike_card_link__5Qd8B > .styles_white_btn___Mgd5').click();
+    await page
+      .locator(
+        "div:nth-child(19) > .styles_bike_card_info__DrytD > .styles_bike_card_link__5Qd8B > .styles_white_btn___Mgd5",
+      )
+      .click();
   });
   await allure.step("Provide postcode", async () => {
     await page
@@ -331,7 +344,7 @@ test("Find a Dealer - Send an Enquiry", async ({ page }) => {
   await allure.step("Click Send an Enquiry", async () => {
     await page.getByRole("link", { name: "tag-icon Send an Enquiry" }).click();
   });
-    await allure.step("Fill Contact Details", async () => {
+  await allure.step("Fill Contact Details", async () => {
     const contactForm = new ContactForm(page);
     await contactForm.fillContactDetails();
   });
@@ -484,10 +497,10 @@ test("Reserve now - SV-7GX", async ({ page }) => {
 
   await acceptCookiesIfPresent(page);
   await allure.step("Open navigation", async () => {
-  await page.getByRole('link', { name: 'BIKES, 1 of' }).click();
+    await page.getByRole("link", { name: "BIKES, 1 of" }).click();
   });
   await allure.step("Click Reserve Now", async () => {
-  await page.getByRole('link', { name: 'SV-7S, Reserve now' }).click();
+    await page.getByRole("link", { name: "SV-7S, Reserve now" }).click();
   });
   await allure.step("Fill Contact Details", async () => {
     const contactForm = new ContactForm(page);
@@ -524,30 +537,36 @@ test("Register interest - GSX-10R", async ({ page }) => {
   await page.goto(
     "https://staging-bikes.test-suzuki.co.uk/bikes/sport/gsx-10r/#RESERVENOW/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy",
   );
-  const preRegForm = page.locator('iframe[title="Pre-Registration Form"]').contentFrame();
+  const preRegForm = page
+    .locator('iframe[title="Pre-Registration Form"]')
+    .contentFrame();
   await acceptCookiesIfPresent(page);
   await allure.step("Select title", async () => {
-  await preRegForm.getByLabel('Title').selectOption('3');
+    await preRegForm.getByLabel("Title").selectOption("3");
   });
   await allure.step("Fill First name", async () => {
-    await preRegForm.getByRole('textbox', { name: 'First Name' }).fill('Test');
+    await preRegForm.getByRole("textbox", { name: "First Name" }).fill("Test");
   });
   await allure.step("Fill Last name", async () => {
-    await preRegForm.getByRole('textbox', { name: 'Last Name' }).fill('Data');
+    await preRegForm.getByRole("textbox", { name: "Last Name" }).fill("Data");
   });
   await allure.step("Fill Postcode", async () => {
-    await preRegForm.getByRole('textbox', { name: 'Postcode' }).fill('Sw1w 0ny');
+    await preRegForm
+      .getByRole("textbox", { name: "Postcode" })
+      .fill("Sw1w 0ny");
   });
   await allure.step("Fill Contact email", async () => {
-    await preRegForm.getByRole('textbox', { name: 'Contact Email' }).fill('test@gmail.com');
+    await preRegForm
+      .getByRole("textbox", { name: "Contact Email" })
+      .fill("test@gmail.com");
   });
   await allure.step("Email opt in", async () => {
-    await preRegForm.getByRole('checkbox', { name: 'Email OPT IN' }).check();
+    await preRegForm.getByRole("checkbox", { name: "Email OPT IN" }).check();
   });
   await allure.step("Click Submit", async () => {
-    await preRegForm.getByRole('button', { name: 'Submit' }).click();
+    await preRegForm.getByRole("button", { name: "Submit" }).click();
   });
   await allure.step("Verify confirmation message is displayed", async () => {
-    await expect(preRegForm.getByText('We’ll be in touch with')).toBeVisible();
+    await expect(preRegForm.getByText("We’ll be in touch with")).toBeVisible();
   });
 });
