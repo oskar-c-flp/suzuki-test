@@ -13,7 +13,6 @@ export async function acceptCookiesIfPresent(page: Page): Promise<void> {
     });
   });
 }
-
 export class ContactForm {
   constructor(private page: Page) {}
 
