@@ -365,7 +365,7 @@ test("Find a Dealer - Send an Enquiry", async ({ page }) => {
   });
 });
 
-test("Config - SV-7GX", async ({ page }) => {
+test("Config - SV-7GX", async ({ page }) => { //captcha
   await allure.epic("Config");
   await allure.feature("Bike configuration");
   await allure.severity(Severity.CRITICAL);

@@ -362,7 +362,7 @@ test("Request a test drive - Vitara", async ({ page }) => {
       .click();
   });
   await allure.step("Click Choose a Dealer", async () => {
-    await page.getByRole("button", { name: "Choose a Dealer" }).click();
+    await page.getByRole("button", { name: "Choose a Dealer" }).first().click();
   });
   await allure.step("Enter postcode or location", async () => {
     await page
@@ -487,15 +487,14 @@ test("Find a dealer - Request a callback", async ({ page }) => {
       .fill("mk4 4ae");
   });
   await allure.step("Click Search", async () => {
-    await page.getByRole("button", { name: "Search for dealers" }).click();
+    await page.getByRole('button', { name: 'Search for dealers' }).click();
   });
   await allure.step("Click Request A Callback", async () => {
-    await page
-      .getByRole("link", { name: "Request A Callback", exact: true })
-      .click();
+    await page.getByRole('link', { name: 'Request A Callback', exact: true }).click();
   });
   await allure.step("Select Personal", async () => {
-    await page.getByRole("radio", { name: "Customer type Personal" }).check();
+    await page.waitForTimeout(300);
+    await page.getByRole('radio', { name: 'Customer type Personal' }).check();
   });
 
   //Motability details
@@ -506,7 +505,7 @@ test("Find a dealer - Request a callback", async ({ page }) => {
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review details", async () => {
-    await page.getByRole("button", { name: "Review details" }).click();
+    await page.getByRole("button", { name: "Review details" }).first().click();
   });
   await allure.step(
     "Verify Review your details heading is displayed",
@@ -518,7 +517,7 @@ test("Find a dealer - Request a callback", async ({ page }) => {
   );
 });
 
-test("Find a dealer - Request a test drive", async ({ page }) => { // captcha tez
+test("Find a dealer - Request a test drive", async ({ page }) => { // captcha
   await allure.epic("Test Drive");
   await allure.feature("Requesting test drive");
   await allure.severity(Severity.CRITICAL);
@@ -547,6 +546,7 @@ test("Find a dealer - Request a test drive", async ({ page }) => { // captcha te
       .click();
   });
   await allure.step("Select Business type", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("radio", { name: "Customer type Business" }).check();
   });
   await allure.step("Select model", async () => {
@@ -568,14 +568,14 @@ test("Find a dealer - Request a test drive", async ({ page }) => { // captcha te
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review booking", async () => {
-    await page.getByRole("button", { name: "Review booking" }).click();
+    await page.getByRole("button", { name: "Review booking" }).first().click();
   });
   await allure.step("Click Review booking again", async () => {
-    await page.getByRole("button", { name: "Review booking" }).click();
+    await page.getByRole("button", { name: "Review booking" }).first().click();
   });
 });
 
-test("Finance - Vitara", async ({ page }) => {
+test("Finance - Vitara", async ({ page }) => { //captcha
   await allure.epic("Finance");
   await allure.feature("Calculating financing options");
   await allure.severity(Severity.CRITICAL);
@@ -650,7 +650,7 @@ test("Finance - Vitara", async ({ page }) => {
   });
 });
 
-test("Finance - e Vitara", async ({ page }) => {
+test("Finance - e Vitara", async ({ page }) => { //captcha
   await allure.epic("Finance");
   await allure.feature("Calculating financing options");
   await allure.severity(Severity.CRITICAL);
@@ -662,7 +662,7 @@ test("Finance - e Vitara", async ({ page }) => {
   );
   await acceptCookiesIfPresent(page);
 
-  await allure.step("Click Explore Vitara offers", async () => {
+  await allure.step("Click Explore e Vitara offers", async () => {
     await page.getByRole('link', { name: 'Explore e Vitara offers' }).click();
   });
   
@@ -720,7 +720,7 @@ test("Finance - e Vitara", async ({ page }) => {
   });
 });
 
-test("Finance - Swift", async ({ page }) => {
+test("Finance - Swift", async ({ page }) => { //captcha
   await allure.epic("Finance");
   await allure.feature("Calculating financing options");
   await allure.severity(Severity.CRITICAL);
@@ -794,7 +794,7 @@ test("Finance - Swift", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
   });
 });
-test("Config - VITARA", async ({ page }) => {
+test("Config - VITARA", async ({ page }) => { //captcha 
   await allure.epic("Finance");
   await allure.feature("Calculating financing options");
   await allure.severity(Severity.CRITICAL);
@@ -890,7 +890,7 @@ test("Config - VITARA", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
   });
 });
-test("Config - SWIFT", async ({ page }) => {
+test("Config - SWIFT", async ({ page }) => { //captcha 
   await allure.epic("Finance");
   await allure.feature("Calculating financing options");
   await allure.severity(Severity.CRITICAL);
@@ -986,7 +986,7 @@ test("Config - SWIFT", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
   });
 });
-test("Config - SCROSS", async ({ page }) => {
+test("Config - SCROSS", async ({ page }) => { //captcha 
   await allure.epic("Finance");
   await allure.feature("Calculating financing options");
   await allure.severity(Severity.CRITICAL);
@@ -1082,7 +1082,7 @@ test("Config - SCROSS", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
   });
 });
-test("Config - eVitara", async ({ page }) => {
+test("Config - eVitara", async ({ page }) => { //captcha 
   await allure.epic("Finance");
   await allure.feature("Calculating financing options");
   await allure.severity(Severity.CRITICAL);
@@ -1178,7 +1178,7 @@ test("Config - eVitara", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Thank you!" })).toBeVisible();
   });
 });
-test("Business Enquiry - 24 cars", async ({ page }) => {
+test("Business Enquiry - 24 cars", async ({ page }) => { //postcode* instead of (required)
   await allure.epic("Business Enquiry");
   await allure.feature("Sending business enquiry for 24 cars");
   await allure.severity(Severity.CRITICAL);
@@ -1224,7 +1224,7 @@ await allure.step("Verify Thank you message is displayed", async () => {
 });
 });
 
-test("Business Enquiry - 25+ cars", async ({ page }) => {
+test("Business Enquiry - 25+ cars", async ({ page }) => { //postcode* instead of (required)
   await allure.epic("Business Enquiry");
   await allure.feature("Sending business enquiry for 25+ cars");
   await allure.severity(Severity.CRITICAL);

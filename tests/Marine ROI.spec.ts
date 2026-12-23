@@ -69,7 +69,7 @@ test("Download a brochure - 3 brochures", async ({ page }) => {
     await page.getByRole("checkbox").check();
   });
   await allure.step("Click Submit", async () => {
-    await page.getByRole('button', { name: 'Submit arrow' }).nth(1).click();
+    await page.getByRole('button', { name: 'Submit arrow' }).first().click();
   });
   await allure.step("Verify Download your brochure heading is displayed", async () => {
     await expect(page.getByRole('heading', { name: 'Download your brochure' })).toBeVisible();

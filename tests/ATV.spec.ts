@@ -58,7 +58,7 @@ test("Download a brochure - 3 brochures", async ({ page }) => {
     await page.getByRole('img', { name: 'car' }).nth(2).click();
   });
   await allure.step("Click Enter your details", async () => {
-    await page.getByRole('button', { name: 'Enter your details arrow' }).click();
+    await page.getByRole('button', { name: 'Enter your details arrow' }).first().click();
   });
 
   //Personal details

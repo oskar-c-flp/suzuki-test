@@ -434,7 +434,7 @@ test("Find a dealer - Request a callback", async ({ page }) => {
     },
   );
 });
-test("Find a dealer - Request a test drive", async ({ page }) => {
+test("Find a dealer - Request a test drive", async ({ page }) => { //captcha
   await allure.epic("Test Drive");
   await allure.feature("Requesting test drive");
   await allure.severity(Severity.CRITICAL);
@@ -490,7 +490,7 @@ test("Find a dealer - Request a test drive", async ({ page }) => {
     await page.getByRole("button", { name: "Review booking" }).first().click();
   });
 });
-test("Business Enquiry - 24 cars", async ({ page }) => {
+test("Business Enquiry - 24 cars", async ({ page }) => { // postcode instead of eircode
   await allure.epic("Business Enquiry");
   await allure.feature("Sending business enquiry for 24 cars");
   await allure.severity(Severity.CRITICAL);
@@ -536,7 +536,7 @@ await allure.step("Verify Thank you message is displayed", async () => {
 });
 });
 
-test("Business Enquiry - 25+ cars", async ({ page }) => { // VALIDATION NOT WORKING HERE
+test("Business Enquiry - 25+ cars", async ({ page }) => { // postcode instead of eircode
   await allure.epic("Business Enquiry");
   await allure.feature("Sending business enquiry for 25+ cars");
   await allure.severity(Severity.CRITICAL);
