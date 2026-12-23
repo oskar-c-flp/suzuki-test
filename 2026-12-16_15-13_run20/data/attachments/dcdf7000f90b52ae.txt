@@ -1,0 +1,31 @@
+=== BROWSER ENVIRONMENT ===
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.7922.34 Safari/537.36
+Language: en-US
+Languages: [ 'en-US' ]
+Timezone: Europe/Warsaw
+Cookies: [
+  {
+    name: '__cf_bm',
+    value: 'jKR4V79RYDT2bZKQpV49O4k8CVs7prii5W9oQGY9HMk-1797416675.4707448-1.0.1.1-Nx4KPlaE1Rj2LcvVvTOW.IiVEUUURcrS5ckHl0YivzoTEk8T7Wy3vLwo8pNfsSRLBx7Rvts5jbdZy6Wol0N9t9PJhv3jgglkdYp3hFl83qLvzT2kBLgpNbHO8sO1RzFG',
+    domain: '.umbraco.io',
+    path: '/',
+    expires: 1797418475.969535,
+    httpOnly: true,
+    secure: true,
+    sameSite: 'None',
+    partitionKey: 'https://test-suzuki.co.uk',
+    _crHasCrossSiteAncestor: true
+  },
+  {
+    name: 'OptanonConsent',
+    value: 'isGpcEnabled=0&datestamp=Wed+Dec+16+2026+11%3A24%3A35+GMT%2B0100+(Central+European+Standard+Time)&version=6.25.0&isIABGlobal=false&hosts=&consentId=865682b9-84c1-4a93-abf6-22a14bae942a&interactionCount=0&landingPath=https%3A%2F%2Fstaging-bikes.test-suzuki.co.uk%2Forder-a-brochure%2F%3FcOut%3Dbm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy&groups=C0001%3A1%2CC0002%3A0%2CC0004%3A0',
+    domain: 'staging-bikes.test-suzuki.co.uk',
+    path: '/',
+    expires: 1812968675,
+    httpOnly: false,
+    secure: false,
+    sameSite: 'Lax'
+  }
+]
+LocalStorage: {}
+SessionStorage: {}

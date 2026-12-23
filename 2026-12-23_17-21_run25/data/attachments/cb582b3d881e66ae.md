@@ -1,0 +1,308 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: Marine.spec.ts >> Request a callback - Product led
+- Location: tests\Marine.spec.ts:78:5
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - alert [ref=e3]
+    - status [ref=e4]
+    - generic [ref=e5]:
+      - link "Skip to main content" [ref=e6] [cursor=pointer]:
+        - /url: "#main-content"
+      - banner [ref=e7]:
+        - generic [ref=e8]:
+          - navigation "Quick links" [ref=e9]:
+            - list [ref=e10]:
+              - listitem [ref=e11]:
+                - link "Find a dealer" [ref=e12] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/find-a-dealer/
+              - listitem [ref=e15]:
+                - link "Find a boat" [ref=e16] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/brands/
+              - listitem [ref=e19]:
+                - link "Download a brochure" [ref=e20] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/download-a-brochure/
+          - link "Suzuki homepage" [ref=e23] [cursor=pointer]:
+            - /url: /
+          - navigation "Main navigation" [ref=e25]:
+            - list [ref=e29]:
+              - link "OUTBOARDS, 1 of 5" [ref=e30] [cursor=pointer]:
+                - /url: https://staging-marine.test-suzuki.co.uk/outboards/
+                - text: OUTBOARDS
+              - link "NEWS & EVENTS" [ref=e31] [cursor=pointer]:
+                - /url: https://staging-marine.test-suzuki.co.uk/news-events/
+              - link "OFFERS, 3 of 5" [ref=e32] [cursor=pointer]:
+                - /url: https://staging-marine.test-suzuki.co.uk/offers/
+                - text: OFFERS
+              - link "OWNERS, 4 of 5" [ref=e33] [cursor=pointer]:
+                - /url: /send-to-dealer/?model=DF2.5S&price=755&colour=Pearl%20Nebular%20Black&id=NzE1MmVhZTUtZWI3NS00NjU4LTkwM2YtYzExODJhZjYyNzVh#
+                - text: OWNERS
+              - link "SHOP" [ref=e34] [cursor=pointer]:
+                - /url: https://suz.ltd/shop
+            - status [ref=e35]
+            - button "Search Suzuki website. Focus moves to search field when activated." [ref=e36] [cursor=pointer]
+      - main [ref=e40]:
+        - generic [ref=e42]:
+          - img "engine" [ref=e44]
+          - generic [ref=e45]:
+            - paragraph [ref=e46]: Send to dealer
+            - heading "Your new DF2.5S" [level=2] [ref=e47]
+        - generic [ref=e49]:
+          - generic [ref=e50]:
+            - generic [ref=e51]:
+              - generic [ref=e52]: Find a dealer
+              - img "circle" [ref=e54]
+            - generic [ref=e56]:
+              - generic [ref=e57]: Preferred date and time
+              - img "circle" [ref=e59]
+            - generic [ref=e61]:
+              - generic [ref=e62]: Your details
+              - img "circle" [ref=e64]
+            - generic [ref=e66]:
+              - generic [ref=e67]: Confirmation
+              - img "circle" [ref=e69]
+          - generic [ref=e70]:
+            - generic [ref=e71]:
+              - generic [ref=e72]:
+                - heading "your details" [level=3] [ref=e73]
+                - paragraph [ref=e74]: Please leave you number here and we will call you with all the information you need.
+                - generic [ref=e75]:
+                  - generic [ref=e76]:
+                    - generic [ref=e77]:
+                      - generic [ref=e78]: Title
+                      - generic [ref=e79]: "*"
+                    - generic [ref=e81] [cursor=pointer]:
+                      - text: Mr
+                      - generic:
+                        - img "arrow"
+                  - generic [ref=e82]:
+                    - generic [ref=e83]:
+                      - generic [ref=e84]: First Name
+                      - generic [ref=e85]: "*"
+                    - textbox [ref=e87]: Test
+                  - generic [ref=e88]:
+                    - generic [ref=e89]:
+                      - generic [ref=e90]: Last Name
+                      - generic [ref=e91]: "*"
+                    - textbox [ref=e93]: Data
+                - generic [ref=e94]:
+                  - generic [ref=e95]:
+                    - generic [ref=e96]:
+                      - generic [ref=e97]: Email
+                      - generic [ref=e98]: "*"
+                    - textbox [ref=e100]: test@gmail.com
+                  - generic [ref=e101]:
+                    - generic [ref=e102]:
+                      - generic [ref=e103]: Phone number
+                      - generic [ref=e104]: "*"
+                    - textbox [ref=e106]: "022212134"
+              - generic [ref=e107]:
+                - generic [ref=e108]:
+                  - text: Suzuki GB PLC and our
+                  - link "authorised Dealer network" [ref=e109] [cursor=pointer]:
+                    - /url: /authorised-dealers/
+                  - text: value your privacy and are committed to protecting your data. If you’d like to receive updates on news, offers, and services, simply OPT IN by checking the boxes below.
+                - generic [ref=e110]:
+                  - generic [ref=e111]:
+                    - checkbox [ref=e112] [cursor=pointer]
+                    - generic: Phone
+                  - generic [ref=e113]:
+                    - checkbox [checked] [active] [ref=e114] [cursor=pointer]
+                    - generic:
+                      - img "checkmark"
+                      - generic: Email
+                  - generic [ref=e115]:
+                    - checkbox [ref=e116] [cursor=pointer]
+                    - generic: SMS
+                - generic [ref=e117]:
+                  - text: To find out more, please see
+                  - link "SGB’s Privacy Policy" [ref=e118] [cursor=pointer]:
+                    - /url: /privacy-policy/
+                  - text: . You can withdraw your consent to receiving communications at any time by emailing
+                  - link "customerservices@suzuki.co.uk" [ref=e119] [cursor=pointer]:
+                    - /url: mailto:customerservices@suzuki.co.uk
+                  - text: .
+              - iframe [ref=e124]:
+                - generic [ref=f4e2]:
+                  - generic [ref=f4e3]:
+                    - checkbox "I'm not a robot" [ref=f4e7]
+                    - generic [ref=f4e9]: I'm not a robot
+                  - generic [ref=f4e12]: reCAPTCHA
+            - generic [ref=e125]:
+              - separator [ref=e126]
+              - generic [ref=e127]:
+                - button "arrow Preferred date and time" [ref=e128] [cursor=pointer]:
+                  - img "arrow"
+                  - generic: Preferred date and time
+                - button "Send request arrow" [ref=e129] [cursor=pointer]:
+                  - generic: Send request
+                  - img "arrow"
+        - button [ref=e131] [cursor=pointer]:
+          - img "Back to Top" [ref=e132]
+      - contentinfo [ref=e133]:
+        - generic [ref=e134]:
+          - paragraph [ref=e135]: Not finished? It's all here...
+          - generic [ref=e136]:
+            - button "Search for results" [ref=e137] [cursor=pointer]:
+              - img "Search icon" [ref=e138]
+            - searchbox "Search" [ref=e139]
+          - generic [ref=e140]:
+            - generic [ref=e141]: "Popular searches:"
+            - list [ref=e142]:
+              - listitem [ref=e143]:
+                - link "Offers" [ref=e144] [cursor=pointer]:
+                  - /url: /search/?search=Offers&pageCount=1
+              - listitem [ref=e146]:
+                - link "DF2.5" [ref=e147] [cursor=pointer]:
+                  - /url: /search/?search=DF2.5&pageCount=1
+              - listitem [ref=e149]:
+                - link "Find a Dealer" [ref=e150] [cursor=pointer]:
+                  - /url: /search/?search=Find%20a%20Dealer&pageCount=1
+              - listitem [ref=e152]:
+                - link "Servicing" [ref=e153] [cursor=pointer]:
+                  - /url: /search/?search=Servicing&pageCount=1
+              - listitem [ref=e155]:
+                - link "Propeller Advice" [ref=e156] [cursor=pointer]:
+                  - /url: /search/?search=Propeller%20Advice&pageCount=1
+        - generic [ref=e159]:
+          - generic [ref=e160]:
+            - generic [ref=e161]: ABOUT SUZUKI
+            - list [ref=e162]:
+              - listitem [ref=e163]:
+                - link "Contact Us" [ref=e164] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/contact-us/
+              - listitem [ref=e165]:
+                - link "About Us" [ref=e166] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/about-us/
+              - listitem [ref=e167]:
+                - link "Careers" [ref=e168] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/careers/
+              - listitem [ref=e169]:
+                - link "Environment" [ref=e170] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/environment/
+          - generic [ref=e171]:
+            - generic [ref=e172]: OWNERS
+            - list [ref=e173]:
+              - listitem [ref=e174]:
+                - link "Warranty" [ref=e175] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/warranty/
+              - listitem [ref=e176]:
+                - link "Servicing" [ref=e177] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/servicing/
+              - listitem [ref=e178]:
+                - link "Propeller Advice" [ref=e179] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/propeller-advice/
+              - listitem [ref=e180]:
+                - link "Watergrip Propellers" [ref=e181] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/watergrip-propellers/
+              - listitem [ref=e182]:
+                - link "Maintenance Kits" [ref=e183] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/maintenance-kits/
+              - listitem [ref=e184]:
+                - link "Parts and Accessories" [ref=e185] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/parts-and-accessories/
+              - listitem [ref=e186]:
+                - link "Travelling Abroad" [ref=e187] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/travelling-abroad/
+              - listitem [ref=e188]:
+                - link "SDS Diagnostics App" [ref=e189] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/sds-diagnostics-app/
+              - listitem [ref=e190]:
+                - link "Compass Scheme by Datatag" [ref=e191] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/owners/compass-scheme-by-datatag/
+          - generic [ref=e192]:
+            - generic [ref=e193]: SUZUKI GLOBAL
+            - list [ref=e194]:
+              - listitem [ref=e195]:
+                - link "Bikes" [ref=e196] [cursor=pointer]:
+                  - /url: https://staging-bikes.test-suzuki.co.uk/
+              - listitem [ref=e197]:
+                - link "Cars" [ref=e198] [cursor=pointer]:
+                  - /url: https://staging-cars.test-suzuki.co.uk/
+              - listitem [ref=e199]:
+                - link "ATV" [ref=e200] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/
+          - generic [ref=e201]:
+            - generic [ref=e202]: USEFUL INFORMATION
+            - list [ref=e203]:
+              - listitem [ref=e204]:
+                - link "Privacy Policy UK" [ref=e205] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/privacy-policy/privacy-policy-uk/
+              - listitem [ref=e206]:
+                - link "Cookie Policy" [ref=e207] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/cookie-policy/
+              - listitem [ref=e208]:
+                - link "Quality Policy" [ref=e209] [cursor=pointer]:
+                  - /url: https://cars-services.suzuki.co.uk/api/Asset/GetAsset/suzuki-quality-policy.pdf
+              - listitem [ref=e210]:
+                - link "Legal" [ref=e211] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/privacy-policy/legal/
+              - listitem [ref=e212]:
+                - link "Section 172 Statement" [ref=e213] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/section-172-statement/
+              - listitem [ref=e214]:
+                - link "Tax Strategy" [ref=e215] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/uk-tax-strategy/
+              - listitem [ref=e216]:
+                - link "Modern Slavery And Human Trafficking Statement" [ref=e217] [cursor=pointer]:
+                  - /url: https://cars-services.suzuki.co.uk/api/Asset/GetAsset/suzuki-modern-slavery-and-human-trafficking-statement.pdf
+              - listitem [ref=e218]:
+                - link "Cyber Essentials Certificate" [ref=e219] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/cyber-essentials-certificate/
+              - listitem [ref=e220]:
+                - link "Sitemap" [ref=e221] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/sitemap/
+              - listitem [ref=e222]:
+                - link "Manage Cookies" [ref=e223] [cursor=pointer]:
+                  - /url: /send-to-dealer/?model=DF2.5S&price=755&colour=Pearl%20Nebular%20Black&id=NzE1MmVhZTUtZWI3NS00NjU4LTkwM2YtYzExODJhZjYyNzVh#
+          - generic [ref=e224]:
+            - generic [ref=e225]: GET YOUR SUZUKI
+            - list [ref=e226]:
+              - listitem [ref=e227]:
+                - link "Find a Dealer" [ref=e228] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/find-a-dealer/
+              - listitem [ref=e229]:
+                - link "Download a brochure" [ref=e230] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/download-a-brochure/
+          - generic [ref=e231]:
+            - generic [ref=e232]: Suzuki on social media
+            - generic [ref=e233]:
+              - link "Visit our Facebook page" [ref=e234] [cursor=pointer]:
+                - /url: https://www.facebook.com/SuzukiMarineUK
+              - link "Visit our X (formerly Twitter) page" [ref=e235] [cursor=pointer]:
+                - /url: https://twitter.com/SuzukiMarineUK
+              - link "Visit our Instagram page" [ref=e236] [cursor=pointer]:
+                - /url: https://www.instagram.com/suzukimarinegb/
+              - link "Visit our YouTube page" [ref=e237] [cursor=pointer]:
+                - /url: https://www.youtube.com/SuzukiMarineUK
+        - list "Legal and policy links" [ref=e238]:
+          - listitem [ref=e239]:
+            - link "Cookie Policy" [ref=e240] [cursor=pointer]:
+              - /url: https://staging-marine.test-suzuki.co.uk/cookie-policy/
+          - listitem [ref=e241]:
+            - link "Human Trafficking Statement" [ref=e242] [cursor=pointer]:
+              - /url: https://cars-services.suzuki.co.uk/api/Asset/GetAsset/suzuki-modern-slavery-and-human-trafficking-statement.pdf
+          - listitem [ref=e243]:
+            - link "Manage Cookies" [ref=e244] [cursor=pointer]:
+              - /url: /send-to-dealer/?model=DF2.5S&price=755&colour=Pearl%20Nebular%20Black&id=NzE1MmVhZTUtZWI3NS00NjU4LTkwM2YtYzExODJhZjYyNzVh#
+          - link "Cyber Essentials Certified" [ref=e245] [cursor=pointer]:
+            - /url: /cyber-essentials-certificate/
+            - img "Suzuki Cyber Essentials Certified" [ref=e246]
+  - alert [ref=e247]: /send-to-dealer/?model=DF2.5S&price=755&colour=Pearl%20Nebular%20Black&id=NzE1MmVhZTUtZWI3NS00NjU4LTkwM2YtYzExODJhZjYyNzVh
+```

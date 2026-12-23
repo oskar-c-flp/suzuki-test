@@ -1,0 +1,240 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: ATV.spec.ts >> Download a brochure - 3 brochures
+- Location: tests\ATV.spec.ts:41:5
+
+# Error details
+
+```
+Test timeout of 30000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - alert [ref=e3]
+    - status [ref=e4]
+    - generic [ref=e5]:
+      - link "Skip to main content" [ref=e6] [cursor=pointer]:
+        - /url: "#main-content"
+      - banner [ref=e7]:
+        - generic [ref=e8]:
+          - navigation "Quick links" [ref=e9]:
+            - list [ref=e10]:
+              - listitem [ref=e11]:
+                - link "Find a dealer" [ref=e12] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/find-a-dealer/
+              - listitem [ref=e15]:
+                - link "Download a Brochure" [ref=e16] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/download-a-brochure/
+          - link "Suzuki homepage" [ref=e19] [cursor=pointer]:
+            - /url: /
+          - navigation "Main navigation" [ref=e21]:
+            - list [ref=e25]:
+              - link "ATVS, 1 of 4" [ref=e26] [cursor=pointer]:
+                - /url: https://staging-atv.test-suzuki.co.uk/atv/
+                - text: ATVS
+              - link "NEWS & EVENTS" [ref=e27] [cursor=pointer]:
+                - /url: https://staging-atv.test-suzuki.co.uk/news-events/
+              - link "OFFERS, 3 of 4" [ref=e28] [cursor=pointer]:
+                - /url: /download-a-brochure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy#
+                - text: OFFERS
+              - link "OWNERS, 4 of 4" [ref=e29] [cursor=pointer]:
+                - /url: /download-a-brochure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy#
+                - text: OWNERS
+            - status [ref=e30]
+            - button "Search Suzuki website. Focus moves to search field when activated." [ref=e31] [cursor=pointer]
+      - main [ref=e35]:
+        - generic [ref=e37]:
+          - heading "Request a brochure" [level=1] [ref=e44]
+          - generic [ref=e46]:
+            - generic [ref=e48]:
+              - generic [ref=e49]:
+                - generic [ref=e50]: Model
+                - img "circle" [ref=e52]
+              - generic [ref=e54]:
+                - generic [ref=e55]: Your details
+                - img "circle" [ref=e57]
+              - generic [ref=e59]:
+                - generic [ref=e60]: Confirmation
+                - img "circle" [ref=e62]
+            - generic [ref=e63]:
+              - generic [ref=e64]:
+                - generic [ref=e65]: Choose your suzuki
+                - generic [ref=e66]: Got your eye on a new Suzuki? Just choose your favourite model, then share a few details with us to download a brochure.
+              - generic [ref=e68]:
+                - generic [ref=e69] [cursor=pointer]:
+                  - img "car" [ref=e71]
+                  - generic [ref=e72]:
+                    - generic [ref=e73]:
+                      - paragraph
+                      - paragraph [ref=e74]: KingQuad 500XPZ
+                      - paragraph
+                    - img "checked" [ref=e76]
+                - generic [ref=e77] [cursor=pointer]:
+                  - img "car" [ref=e79]
+                  - generic [ref=e80]:
+                    - generic [ref=e81]:
+                      - paragraph
+                      - paragraph [ref=e82]: KingQuad 500XP
+                      - paragraph
+                    - img "plus" [ref=e84]
+                - generic [ref=e85] [cursor=pointer]:
+                  - img "car" [ref=e87]
+                  - generic [ref=e88]:
+                    - generic [ref=e89]:
+                      - paragraph
+                      - paragraph [ref=e90]: KingQuad 750XP
+                      - paragraph
+                    - img "checked" [ref=e92]
+                - generic [ref=e93] [cursor=pointer]:
+                  - img "car" [ref=e95]
+                  - generic [ref=e96]:
+                    - generic [ref=e97]:
+                      - paragraph
+                      - paragraph [ref=e98]: KingQuad 500X
+                      - paragraph
+                    - img "plus" [ref=e100]
+          - button "Enter your details arrow" [ref=e104] [cursor=pointer]:
+            - generic: Enter your details
+            - img "arrow"
+        - button [ref=e106] [cursor=pointer]:
+          - img "Back to Top" [ref=e107]
+      - contentinfo [ref=e108]:
+        - generic [ref=e109]:
+          - paragraph [ref=e110]: Not finished? It's all here...
+          - generic [ref=e111]:
+            - button "Search for results" [ref=e112] [cursor=pointer]:
+              - img "Search icon" [ref=e113]
+            - searchbox "Search" [ref=e114]
+          - generic [ref=e115]:
+            - generic [ref=e116]: "Popular searches:"
+            - list [ref=e117]:
+              - listitem [ref=e118]:
+                - link "Offers" [ref=e119] [cursor=pointer]:
+                  - /url: /search/?search=Offers&pageCount=1
+              - listitem [ref=e121]:
+                - link "Servicing" [ref=e122] [cursor=pointer]:
+                  - /url: /search/?search=Servicing&pageCount=1
+              - listitem [ref=e124]:
+                - link "Find a Dealer" [ref=e125] [cursor=pointer]:
+                  - /url: /search/?search=Find%20a%20Dealer&pageCount=1
+        - generic [ref=e128]:
+          - generic [ref=e129]:
+            - generic [ref=e130]: ABOUT SUZUKI
+            - list [ref=e131]:
+              - listitem [ref=e132]:
+                - link "Contact Us" [ref=e133] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/contact-us/
+              - listitem [ref=e134]:
+                - link "About Us" [ref=e135] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/about-us/
+              - listitem [ref=e136]:
+                - link "Apprenticeships" [ref=e137] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/apprenticeships/
+              - listitem [ref=e138]:
+                - link "Careers" [ref=e139] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/careers/
+          - generic [ref=e140]:
+            - generic [ref=e141]: OWNERS
+            - list [ref=e142]:
+              - listitem [ref=e143]:
+                - link "Warranty" [ref=e144] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/your-suzuki-atv/warranty/
+              - listitem [ref=e145]:
+                - link "Servicing" [ref=e146] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/your-suzuki-atv/servicing-your-atv/
+              - listitem [ref=e147]:
+                - link "Your Suzuki ATV" [ref=e148] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/your-suzuki-atv/
+          - generic [ref=e149]:
+            - generic [ref=e150]: SUZUKI GLOBAL
+            - list [ref=e151]:
+              - listitem [ref=e152]:
+                - link "Marine" [ref=e153] [cursor=pointer]:
+                  - /url: https://staging-marine.test-suzuki.co.uk/
+              - listitem [ref=e154]:
+                - link "Cars" [ref=e155] [cursor=pointer]:
+                  - /url: https://staging-cars.test-suzuki.co.uk/
+              - listitem [ref=e156]:
+                - link "Bikes" [ref=e157] [cursor=pointer]:
+                  - /url: https://staging-bikes.test-suzuki.co.uk/
+          - generic [ref=e158]:
+            - generic [ref=e159]: USEFUL INFORMATION
+            - list [ref=e160]:
+              - listitem [ref=e161]:
+                - link "Privacy Policy" [ref=e162] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/privacy-policy/
+              - listitem [ref=e163]:
+                - link "Cookie Policy" [ref=e164] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/cookie-policy/
+              - listitem [ref=e165]:
+                - link "Quality Policy" [ref=e166] [cursor=pointer]:
+                  - /url: https://cars-services.suzuki.co.uk/api/Asset/GetAsset/suzuki-quality-policy.pdf
+              - listitem [ref=e167]:
+                - link "Legal" [ref=e168] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/privacy-policy/legal/
+              - listitem [ref=e169]:
+                - link "Section 172 Statement" [ref=e170] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/section-172-statement/
+              - listitem [ref=e171]:
+                - link "Tax Strategy" [ref=e172] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/uk-tax-strategy/
+              - listitem [ref=e173]:
+                - link "Modern Slavery And Human Trafficking Statement" [ref=e174] [cursor=pointer]:
+                  - /url: https://cars-services.suzuki.co.uk/api/Asset/GetAsset/suzuki-modern-slavery-and-human-trafficking-statement.pdf
+              - listitem [ref=e175]:
+                - link "Certificate of Conformity" [ref=e176] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/contact-us/certificate-of-conformity/
+              - listitem [ref=e177]:
+                - link "Cyber Essentials Certificate" [ref=e178] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/cyber-essentials-certificate/
+              - listitem [ref=e179]:
+                - link "Manage Cookies" [ref=e180] [cursor=pointer]:
+                  - /url: /download-a-brochure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy#
+              - listitem [ref=e181]:
+                - link "Sitemap" [ref=e182] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/sitemap/
+          - generic [ref=e183]:
+            - generic [ref=e184]: GET YOUR SUZUKI
+            - list [ref=e185]:
+              - listitem [ref=e186]:
+                - link "Find a Dealer" [ref=e187] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/find-a-dealer/
+              - listitem [ref=e188]:
+                - link "Download a Brochure" [ref=e189] [cursor=pointer]:
+                  - /url: https://staging-atv.test-suzuki.co.uk/download-a-brochure/
+          - generic [ref=e190]:
+            - generic [ref=e191]: Suzuki on social media
+            - generic [ref=e192]:
+              - link "Visit our Facebook page" [ref=e193] [cursor=pointer]:
+                - /url: https://www.facebook.com/SuzukiATVsUK/
+              - link "Visit our X (formerly Twitter) page" [ref=e194] [cursor=pointer]:
+                - /url: https://twitter.com/SuzukiATVsUK
+              - link "Visit our Instagram page" [ref=e195] [cursor=pointer]:
+                - /url: https://www.instagram.com/suzukiatvsuk/
+              - link "Visit our YouTube page" [ref=e196] [cursor=pointer]:
+                - /url: https://www.youtube.com/channel/UChyYIsFeXGrpmRkqBGf2CgA
+        - list "Legal and policy links" [ref=e197]:
+          - listitem [ref=e198]:
+            - link "Cookie Policy" [ref=e199] [cursor=pointer]:
+              - /url: https://staging-atv.test-suzuki.co.uk/cookie-policy/
+          - listitem [ref=e200]:
+            - link "Human Trafficking Statement" [ref=e201] [cursor=pointer]:
+              - /url: https://cars-services.suzuki.co.uk/api/Asset/GetAsset/suzuki-modern-slavery-and-human-trafficking-statement.pdf
+          - listitem [ref=e202]:
+            - link "Manage Cookies" [ref=e203] [cursor=pointer]:
+              - /url: /download-a-brochure/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy#
+          - link "Cyber Essentials Certified" [ref=e204] [cursor=pointer]:
+            - /url: /cyber-essentials-certificate/
+            - img "Suzuki Cyber Essentials Certified" [ref=e205]
+  - alert [ref=e206]
+```
