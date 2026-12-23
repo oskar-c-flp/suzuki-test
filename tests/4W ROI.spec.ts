@@ -406,6 +406,7 @@ test("Find a dealer - Request a callback", async ({ page }) => {
       .fill("D01 F5P2");
   });
   await allure.step("Click Search", async () => {
+    await page.waitForTimeout(1000);
     await page.getByRole("button", { name: "Search for dealers" }).click();
   });
   await allure.step("Click Request A Callback", async () => {

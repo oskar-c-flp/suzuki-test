@@ -125,7 +125,7 @@ test("Download a brochure by email - 3 brochures", async ({ page }) => {
       .click();
   });
   await allure.step("Click Next", async () => {
-    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByRole("button", { name: "Next" }).first().click();
   });
   await allure.step("Select customer type Personal", async () => {
     await page.getByRole("radio", { name: "Customer type Personal" }).check();
