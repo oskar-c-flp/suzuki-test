@@ -95,6 +95,44 @@ export class MotabilityDetailsForm {
     });
   }
 }
+export class CallbackDetailsFormROI {
+  constructor(private page: Page) {}
+
+  async fillCallbackDetailsROI() {
+    await allure.step("Select title", async () => {
+      await this.page.getByRole("combobox", { name: "Select Title" }).click();
+      await this.page.getByRole("option", { name: "Mr", exact: true }).click();
+    });
+    await allure.step("Fill First name and Last name fields", async () => {
+      await this.page
+        .getByRole("textbox", { name: "First name (required)" })
+        .fill("Test");
+      await this.page
+        .getByRole("textbox", { name: "Last name (required)" })
+        .fill("Data");
+    });
+    await allure.step("Fill Postcode", async () => {
+      await this.page
+        .getByRole("textbox", { name: "Eircode (required)" })
+        .fill("SW1W 0NY");
+    });
+    await allure.step("Fill Building number / name", async () => {
+      await this.page
+        .getByRole("textbox", { name: "Building number / name (" })
+        .fill("7E");
+    });
+    await allure.step("Fill Email", async () => {
+      await this.page
+        .getByRole("textbox", { name: "Email (required)" })
+        .fill("test@gmail.com");
+    });
+    await allure.step("Fill Phone number", async () => {
+      await this.page
+        .getByRole("textbox", { name: "Phone Number (required)" })
+        .fill("022845456");
+    });
+  }
+}
 export class BusinessDetailsForm {
   constructor(private page: Page) {}
 
@@ -180,7 +218,7 @@ export class MotabilityDetailsFormROI {
     await allure.step("Fill Postcode", async () => {
       await this.page
         .getByRole("textbox", { name: "Eircode (required)" })
-        .fill("D02 X285");
+        .fill("D02 Y006");
     });
     await allure.step("Fill Building number / name", async () => {
       await this.page
@@ -241,7 +279,7 @@ export class BusinessDetailsFormROI {
     await allure.step("Fill Business postcode", async () => {
       await this.page
         .getByRole("textbox", { name: "Business Eircode (required)" })
-        .fill("MK4 4AE");
+        .fill("D02 Y006");
     });
     await allure.step("Fill Building number / name", async () => {
       await this.page
@@ -321,4 +359,33 @@ export class ContactFormATV {
         .fill("hello@suzuki.co.uk");
     });
   }
+}
+export async function selectTomorrow(page: Page) {
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const targetMonth = tomorrow.toLocaleString('en-US', { month: 'long' });
+    const targetYear = tomorrow.getFullYear();
+    const targetDay = tomorrow.getDate().toString();
+
+    const monthYear = page.locator('.react-datepicker__current-month');
+
+    while (true) {
+        const displayedMonthYear = await monthYear.textContent();
+
+        if (displayedMonthYear?.includes(targetMonth) &&
+            displayedMonthYear?.includes(targetYear.toString())) {
+            break;
+        }
+
+        await page.locator('.react-datepicker__navigation--next').click();
+    }
+
+    const targetDate = page.locator(
+        '.react-datepicker__day:not(.react-datepicker__day--outside-month)'
+    ).filter({
+        hasText: new RegExp(`^${targetDay}$`)
+    });
+
+    await targetDate.click();
 }

@@ -39,6 +39,8 @@ jobs:
         timeout-minutes: 30
         run: npx playwright test
         continue-on-error: true
+        env:
+          CONFIGURATOR_CODE: ${{ secrets.CONFIGURATOR_CODE }}
 
       - name: Generate Allure report
         if: ${{ always() }}

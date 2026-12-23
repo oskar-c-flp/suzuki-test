@@ -518,7 +518,7 @@ test("Find a dealer - Request a callback", async ({ page }) => {
   );
 });
 
-test("Find a dealer - Request a test drive", async ({ page }) => {
+test("Find a dealer - Request a test drive", async ({ page }) => { // captcha tez
   await allure.epic("Test Drive");
   await allure.feature("Requesting test drive");
   await allure.severity(Severity.CRITICAL);
@@ -814,8 +814,16 @@ test("Config - VITARA", async ({ page }) => {
   await allure.step("Click Login", async () => {
     await configurator.getByRole("button", { name: "Login" }).click();
   });
+  const configureBtn = page
+  .locator('iframe[title="Configurator Form"]')
+  .contentFrame()
+  .getByRole("button", { name: "Configure" });
+  await page.evaluate(() => window.scrollBy(0, 500));
   await allure.step("Click Configure", async () => {
-    await configurator.getByRole("button", { name: "Configure" }).click();
+    await configureBtn.scrollIntoViewIfNeeded();
+    await expect(configureBtn).toBeVisible();
+    await expect(configureBtn).toBeEnabled();
+    await configureBtn.click();
   });
   await allure.step("Select colour", async () => {
     await configurator.locator('#swatch_DBH').click();
@@ -827,21 +835,28 @@ test("Config - VITARA", async ({ page }) => {
     await configurator.getByRole("button", { name: "Finance Calculator" }).click();
   });
   await allure.step("Select customer type Personal", async () => {
+    await page.waitForTimeout(300);
     await page.locator("label").filter({ hasText: "Personal" }).click();
   });
   await allure.step("Set monthly payments slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
   });
   await allure.step("Set annual mileage slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
   });
   await allure.step("Fill Deposit amount", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
   });
   await allure.step("Click Calculate financing", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("button", { name: "Calculate financing" }).click();
   });
   await allure.step("Click Submit to dealer", async () => {
+    await page.waitForTimeout(1000);
+    await page.getByRole("button", { name: "Submit to dealer" }).scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Submit to dealer" }).click();
   });
   await allure.step("Enter postcode or location", async () => {
@@ -865,7 +880,7 @@ test("Config - VITARA", async ({ page }) => {
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review details", async () => {
-    await page.getByRole("button", { name: "Review details" }).click();
+    await page.getByRole("button", { name: "Review details" }).first().click();
   });
   
   await allure.step("Click Review details", async () => {
@@ -895,8 +910,16 @@ test("Config - SWIFT", async ({ page }) => {
   await allure.step("Click Login", async () => {
     await configurator.getByRole("button", { name: "Login" }).click();
   });
+  const configureBtn = page
+  .locator('iframe[title="Configurator Form"]')
+  .contentFrame()
+  .getByRole("button", { name: "Configure" });
+  await page.evaluate(() => window.scrollBy(0, 500));
   await allure.step("Click Configure", async () => {
-    await configurator.getByRole("button", { name: "Configure" }).click();
+    await configureBtn.scrollIntoViewIfNeeded();
+    await expect(configureBtn).toBeVisible();
+    await expect(configureBtn).toBeEnabled();
+    await configureBtn.click();
   });
   await allure.step("Select colour", async () => {
     await configurator.locator("#swatch_D7Z").click();
@@ -908,21 +931,28 @@ test("Config - SWIFT", async ({ page }) => {
     await configurator.getByRole("button", { name: "Finance Calculator" }).click();
   });
   await allure.step("Select customer type Personal", async () => {
+    await page.waitForTimeout(300);
     await page.locator("label").filter({ hasText: "Business" }).click();
   });
   await allure.step("Set monthly payments slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
   });
   await allure.step("Set annual mileage slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
   });
   await allure.step("Fill Deposit amount", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
   });
   await allure.step("Click Calculate financing", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("button", { name: "Calculate financing" }).click();
   });
   await allure.step("Click Submit to dealer", async () => {
+    await page.waitForTimeout(1000);
+    await page.getByRole("button", { name: "Submit to dealer" }).scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Submit to dealer" }).click();
   });
   await allure.step("Enter postcode or location", async () => {
@@ -946,7 +976,7 @@ test("Config - SWIFT", async ({ page }) => {
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review details", async () => {
-    await page.getByRole("button", { name: "Review details" }).click();
+    await page.getByRole("button", { name: "Review details" }).first().click();
   });
   
   await allure.step("Click Review details", async () => {
@@ -981,6 +1011,7 @@ test("Config - SCROSS", async ({ page }) => {
   .contentFrame()
   .getByRole("button", { name: "Configure" });
   await allure.step("Click Configure", async () => {
+    await page.evaluate(() => window.scrollBy(0, 500));
     await configureBtn.scrollIntoViewIfNeeded();
     await expect(configureBtn).toBeVisible();
     await expect(configureBtn).toBeEnabled();
@@ -996,21 +1027,28 @@ test("Config - SCROSS", async ({ page }) => {
     await configurator.getByRole("button", { name: "Finance Calculator" }).click();
   });
   await allure.step("Select customer type Personal", async () => {
+    await page.waitForTimeout(300);
     await page.locator("label").filter({ hasText: "Business" }).click();
   });
   await allure.step("Set monthly payments slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
   });
   await allure.step("Set annual mileage slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
   });
   await allure.step("Fill Deposit amount", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
   });
   await allure.step("Click Calculate financing", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("button", { name: "Calculate financing" }).click();
   });
   await allure.step("Click Submit to dealer", async () => {
+    await page.waitForTimeout(1000);
+    await page.getByRole("button", { name: "Submit to dealer" }).scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Submit to dealer" }).click();
   });
   await allure.step("Enter postcode or location", async () => {
@@ -1034,7 +1072,7 @@ test("Config - SCROSS", async ({ page }) => {
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review details", async () => {
-    await page.getByRole("button", { name: "Review details" }).click();
+    await page.getByRole("button", { name: "Review details" }).first().click();
   });
   
   await allure.step("Click Review details", async () => {
@@ -1068,6 +1106,7 @@ test("Config - eVitara", async ({ page }) => {
   .locator('iframe[title="Configurator Form"]')
   .contentFrame()
   .getByRole("button", { name: "Configure" });
+  await page.evaluate(() => window.scrollBy(0, 500));
   await allure.step("Click Configure", async () => {
     await configureBtn.scrollIntoViewIfNeeded();
     await expect(configureBtn).toBeVisible();
@@ -1075,7 +1114,7 @@ test("Config - eVitara", async ({ page }) => {
     await configureBtn.click();
   });
   await allure.step("Select colour", async () => {
-    await configurator.locator("#swatch_ZZZ").click();
+    await configurator.locator("#swatch_WA1").click();
   });
   await allure.step("Click Summary", async () => {
     await configurator.getByRole("button", { name: "Summary" }).click();
@@ -1084,21 +1123,28 @@ test("Config - eVitara", async ({ page }) => {
     await configurator.getByRole("button", { name: "Finance Calculator" }).click();
   });
   await allure.step("Select customer type Personal", async () => {
+    await page.waitForTimeout(300);
     await page.locator("label").filter({ hasText: "Business" }).click();
   });
   await allure.step("Set monthly payments slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "How many monthly payments?" }).fill("30");
   });
   await allure.step("Set annual mileage slider", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("slider", { name: "What's your annual mileage?" }).fill("14000");
   });
   await allure.step("Fill Deposit amount", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("textbox", { name: "Deposit (Required)" }).fill("4000");
   });
   await allure.step("Click Calculate financing", async () => {
+    await page.waitForTimeout(300);
     await page.getByRole("button", { name: "Calculate financing" }).click();
   });
   await allure.step("Click Submit to dealer", async () => {
+    await page.waitForTimeout(1000);
+    await page.getByRole("button", { name: "Submit to dealer" }).scrollIntoViewIfNeeded();
     await page.getByRole("button", { name: "Submit to dealer" }).click();
   });
   await allure.step("Enter postcode or location", async () => {
@@ -1122,7 +1168,7 @@ test("Config - eVitara", async ({ page }) => {
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review details", async () => {
-    await page.getByRole("button", { name: "Review details" }).click();
+    await page.getByRole("button", { name: "Review details" }).first().click();
   });
   
   await allure.step("Click Review details", async () => {

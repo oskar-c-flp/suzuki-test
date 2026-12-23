@@ -336,13 +336,13 @@ test("Find a Dealer - Send an Enquiry", async ({ page }) => {
       .fill("London");
   });
   await allure.step("Click Search for dealers", async () => {
-    await page.getByRole("button", { name: "Search for dealers" }).click();
+    await page.getByRole('button', { name: 'Search for dealers' }).click();
   });
   await allure.step("Open dealer page", async () => {
-    await page.getByRole("link", { name: "View Dealer Page" }).click();
+    await page.getByRole('link', { name: 'View Dealer Page' }).click();
   });
   await allure.step("Click Send an Enquiry", async () => {
-    await page.getByRole("link", { name: "tag-icon Send an Enquiry" }).click();
+    await page.getByRole('link', { name: 'tag-icon Send an Enquiry' }).click();
   });
   await allure.step("Fill Contact Details", async () => {
     const contactForm = new ContactForm(page);

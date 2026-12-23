@@ -1,7 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import * as allure from "allure-js-commons";
 import { Severity } from "allure-js-commons";
-import { BusinessDetailsForm, BusinessDetailsFormROI, ContactForm, ContactFormMarine, MotabilityDetailsForm, MotabilityDetailsFormROI, PersonalDetailsForm, acceptCookiesIfPresent } from '../helpers/form-helper';
+import { BusinessDetailsForm, BusinessDetailsFormROI, ContactForm, ContactFormMarine, MotabilityDetailsForm, MotabilityDetailsFormROI, PersonalDetailsForm, acceptCookiesIfPresent, selectTomorrow } from '../helpers/form-helper';
 
 test("Download a brochure", async ({ page }) => {
   await allure.epic("Brochures");
@@ -32,7 +32,7 @@ test("Download a brochure", async ({ page }) => {
     await page.getByRole("checkbox").check();
   });
   await allure.step("Click Submit", async () => {
-    await page.getByRole('button', { name: 'Submit arrow' }).nth(1).click();
+    await page.getByRole('button', { name: 'Submit arrow' }).first().click();
   });
   await allure.step("Verify Download your brochure heading is displayed", async () => {
     await expect(page.getByRole('heading', { name: 'Download your brochure' })).toBeVisible();
@@ -53,9 +53,9 @@ test("Download a brochure - 3 brochures", async ({ page }) => {
   await acceptCookiesIfPresent(page);
 
   await allure.step("Select 3 brochures", async () => {
-    await page.getByRole('img', { name: 'plus' }).nth(1).click();
-    await page.getByRole('img', { name: 'plus' }).nth(2).click();
-    await page.getByRole('img', { name: 'plus' }).nth(3).click();
+    await page.getByRole('img', { name: 'car' }).first().click();
+    await page.getByRole('img', { name: 'car' }).nth(1).click();
+    await page.getByRole('img', { name: 'car' }).nth(2).click();
   });
   await allure.step("Click Enter your details", async () => {
     await page.getByRole("button", { name: "Enter your details arrow" }).nth(1).click();
@@ -69,13 +69,13 @@ test("Download a brochure - 3 brochures", async ({ page }) => {
     await page.getByRole("checkbox").check();
   });
   await allure.step("Click Submit", async () => {
-    await page.getByRole('button', { name: 'Submit arrow' }).nth(1).click();
+    await page.getByRole('button', { name: 'Submit arrow' }).first().click();
   });
   await allure.step("Verify Download your brochure heading is displayed", async () => {
     await expect(page.getByRole('heading', { name: 'Download your brochure' })).toBeVisible();
   });
 });
-test("Request a callback - Product led", async ({ page }) => {
+test("Request a callback - Product led", async ({ page }) => { //captcha
   await allure.epic("Brochures");
   await allure.feature("Brochures download");
   await allure.severity(Severity.CRITICAL);
@@ -93,7 +93,7 @@ test("Request a callback - Product led", async ({ page }) => {
     await page.getByRole('link', { name: 'OUTBOARDS, 1 of' }).click();
   });
   await allure.step("Click Explore", async () => {
-    await page.getByText('Explore').nth(1).click();
+    await page.getByRole('link', { name: 'Discover & Configure arrow' }).first().click();
   });
   await allure.step("Click Send request to dealer", async () => {
     await page.getByRole("link", { name: "Send request to dealer" }).first().click();
@@ -107,9 +107,10 @@ test("Request a callback - Product led", async ({ page }) => {
   await allure.step("Click Next", async () => {
     await page.getByRole("button", { name: "Next arrow" }).click();
   });
+  
   await allure.step("Select date", async () => {
     await page.getByRole("textbox", { name: "Select" }).click();
-    await page.getByRole("option", { name: /^Choose/ }).first().click();
+    await selectTomorrow(page);
   });
   await allure.step("Choose time of day", async () => {
     await page.getByRole("checkbox").first().check();
@@ -163,13 +164,16 @@ test("Request a Call back - Find a Dealer - Not Product led", async ({ page }) =
   const contactDetailsForm = new ContactForm(page);
   await contactDetailsForm.fillContactDetails();
 
+  await allure.step("Fill in enquiry message", async () => {
+    await page.getByRole("textbox", { name: "Enquiry" }).fill("test enquiry");
+  });
   await allure.step("Email opt in", async () => {
     await page.getByRole("checkbox").nth(1).check();
   });
   await allure.step("Click Submit", async () => {
-    await page.getByRole('button', { name: 'Submit arrow' }).nth(1).click();
+    await page.getByRole('button', { name: 'Submit arrow' }).first().click();
   });
   await allure.step("Verify Download your brochure heading is displayed", async () => {
-    await expect(page.getByRole('heading', { name: 'Download your brochure' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Thank you!' })).toBeVisible();
   });
 });

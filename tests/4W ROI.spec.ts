@@ -1,7 +1,7 @@
 import { test, expect, Page } from "@playwright/test";
 import * as allure from "allure-js-commons";
 import { Severity } from "allure-js-commons";
-import { BusinessDetailsForm, BusinessDetailsFormROI, ContactForm, MotabilityDetailsForm, MotabilityDetailsFormROI, PersonalDetailsForm, acceptCookiesIfPresent } from '../helpers/form-helper';
+import { BusinessDetailsForm, BusinessDetailsFormROI, CallbackDetailsFormROI, ContactForm, MotabilityDetailsForm, MotabilityDetailsFormROI, PersonalDetailsForm, acceptCookiesIfPresent } from '../helpers/form-helper';
 
 test("Download a brochure by email - Swift", async ({ page }) => {
   await allure.epic("Brochures");
@@ -25,7 +25,7 @@ test("Download a brochure by email - Swift", async ({ page }) => {
       .click();
   });
   await allure.step("Click Next", async () => {
-    await page.getByRole("button", { name: "Next" }).nth(1).click();
+    await page.getByRole('button', { name: 'Next' }).click();
   });
   await allure.step("Select customer type Personal", async () => {
     await page.getByRole("radio", { name: "Customer type Personal" }).check();
@@ -95,7 +95,7 @@ test("Download a brochure by email - 3 brochures", async ({ page }) => {
   });
 });
 
-test("Request a test drive - Swift", async ({ page }) => {
+test("Request a test drive - Swift", async ({ page }) => { // no motability option now, is that expected?
   await allure.epic("Test Drive");
   await allure.feature("Requesting test drive");
   await allure.severity(Severity.CRITICAL);
@@ -409,23 +409,21 @@ test("Find a dealer - Request a callback", async ({ page }) => {
     await page.getByRole("button", { name: "Search for dealers" }).click();
   });
   await allure.step("Click Request A Callback", async () => {
-    await page
-      .getByRole("link", { name: "Request A Callback", exact: true })
-      .click();
+    await page.getByRole('link', { name: 'Request a Call Back' }).click();
   });
   await allure.step("Select Personal", async () => {
     await page.getByRole("radio", { name: "Customer type Personal" }).check();
   });
 
-  //Motability details
-  const motabilityDetailsForm = new MotabilityDetailsForm(page);
-  await motabilityDetailsForm.fillMotabilityDetails();
+  //Callback details
+  const motabilityDetailsForm = new MotabilityDetailsFormROI(page);
+  await motabilityDetailsForm.fillMotabilityDetailsROI();
 
   await allure.step("Accept Email opt in", async () => {
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review details", async () => {
-    await page.getByRole("button", { name: "Review details" }).click();
+    await page.getByRole("button", { name: "Review details", exact: true }).first().click();
   });
   await allure.step(
     "Verify Review your details heading is displayed",
@@ -475,7 +473,7 @@ test("Find a dealer - Request a test drive", async ({ page }) => {
       .click();
   });
   await allure.step("Click Review your booking", async () => {
-    await page.getByRole("button", { name: "Review your booking" }).click();
+    await page.getByRole("button", { name: "Review your booking" }).first().click();
   });
   
   //Business details
@@ -486,10 +484,10 @@ test("Find a dealer - Request a test drive", async ({ page }) => {
     await page.getByRole("checkbox", { name: "Email" }).check();
   });
   await allure.step("Click Review booking", async () => {
-    await page.getByRole("button", { name: "Review booking" }).click();
+    await page.getByRole("button", { name: "Review booking" }).first().click();
   });
   await allure.step("Click Review booking again", async () => {
-    await page.getByRole("button", { name: "Review booking" }).click();
+    await page.getByRole("button", { name: "Review booking" }).first().click();
   });
 });
 test("Business Enquiry - 24 cars", async ({ page }) => {
@@ -521,8 +519,8 @@ await allure.step("Click Your details", async () => {
 });
 
 //Business details
-const businessDetailsForm = new BusinessDetailsForm(page);
-await businessDetailsForm.fillBusinessDetails();
+const businessDetailsForm = new BusinessDetailsFormROI(page);
+await businessDetailsForm.fillBusinessDetailsROI();
 
 await allure.step("Accept Email opt in", async () => {
   await page.getByRole("checkbox", { name: "Email" }).check();
@@ -538,7 +536,7 @@ await allure.step("Verify Thank you message is displayed", async () => {
 });
 });
 
-test("Business Enquiry - 25+ cars", async ({ page }) => {
+test("Business Enquiry - 25+ cars", async ({ page }) => { // VALIDATION NOT WORKING HERE
   await allure.epic("Business Enquiry");
   await allure.feature("Sending business enquiry for 25+ cars");
   await allure.severity(Severity.CRITICAL);
@@ -546,7 +544,7 @@ test("Business Enquiry - 25+ cars", async ({ page }) => {
   await allure.owner("QA Team");
   await allure.tag("smoke");
   await page.goto(
-    "https://staging-cars-ireland.test-suzuki.co.uk/business/enquiry/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy",
+    "https://staging-cars-ireland.test-suzuki.co.uk/business-enquiry-form/?cOut=bm9DYXB0Y2hhOkFTZGtqeUcqT0AkIVlVQDRoa3VxandoYmkmXlkhQFVnaHZxc2tkamF3eXJlODEy",
   );
   await acceptCookiesIfPresent(page);
 

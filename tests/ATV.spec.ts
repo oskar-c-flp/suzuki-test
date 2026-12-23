@@ -32,7 +32,7 @@ test("Download a brochure", async ({ page }) => {
     await page.getByRole("checkbox").check();
   });
   await allure.step("Click Submit", async () => {
-    await page.getByRole('button', { name: 'Submit arrow' }).nth(1).click();
+    await page.getByRole('button', { name: 'Submit arrow' }).first().click();
   });
   await allure.step("Verify Download your brochure heading is displayed", async () => {
     await expect(page.getByRole('heading', { name: 'Download your brochure' })).toBeVisible();
@@ -53,12 +53,12 @@ test("Download a brochure - 3 brochures", async ({ page }) => {
   await acceptCookiesIfPresent(page);
 
   await allure.step("Select 3 brochures", async () => {
-    await page.getByRole('img', { name: 'plus' }).nth(1).click();
-    await page.getByRole('img', { name: 'plus' }).nth(2).click();
-    await page.getByRole('img', { name: 'plus' }).nth(3).click();
+    await page.getByRole('img', { name: 'car' }).first().click();
+    await page.getByRole('img', { name: 'car' }).nth(1).click();
+    await page.getByRole('img', { name: 'car' }).nth(2).click();
   });
   await allure.step("Click Enter your details", async () => {
-    await page.getByRole("button", { name: "Enter your details arrow" }).nth(1).click();
+    await page.getByRole('button', { name: 'Enter your details arrow' }).click();
   });
 
   //Personal details
@@ -69,7 +69,7 @@ test("Download a brochure - 3 brochures", async ({ page }) => {
     await page.getByRole("checkbox").check();
   });
   await allure.step("Click Submit", async () => {
-    await page.getByRole('button', { name: 'Submit arrow' }).nth(1).click();
+    await page.getByRole('button', { name: 'Submit arrow' }).first().click();
   });
   await allure.step("Verify Download your brochure heading is displayed", async () => {
     await expect(page.getByRole('heading', { name: 'Download your brochure' })).toBeVisible();
