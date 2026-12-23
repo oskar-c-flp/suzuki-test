@@ -370,6 +370,7 @@ test("Request a test drive - Vitara", async ({ page }) => {
       .fill("sw1w 0ny");
   });
   await allure.step("Click search", async () => {
+    await page.waitForTimeout(500);
     await page
       .getByRole("button", { name: "Search postcode or location" })
       .click();
